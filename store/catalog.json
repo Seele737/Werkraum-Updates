@@ -1,7 +1,7 @@
 {
   "format": 1,
   "keyId": "werkraum-2026-1",
-  "generatedAt": "2026-10-29T19:10:33.928Z",
+  "generatedAt": "2026-12-05T08:40:49.678Z",
   "packages": [
     {
       "id": "feeds",
@@ -1199,19 +1199,19 @@
     },
     {
       "id": "video-tools",
-      "version": "1.1.2",
-      "file": "packages/video-tools-1.1.2.wrx",
-      "size": 13948,
-      "sha256": "d6f95228e17a5079cd40456c9a9fb772c831b0679d98cdff29b5068596bf61b0",
+      "version": "1.2.0",
+      "file": "packages/video-tools-1.2.0.wrx",
+      "size": 14846,
+      "sha256": "b0e35740255e580b2930ea1d95986b4e22c6d05c44b7789373f2a13525e65364",
       "manifest": {
         "schemaVersion": 2,
         "id": "video-tools",
         "kind": "extension",
         "name": "Video-Werkzeug",
-        "version": "1.1.2",
+        "version": "1.2.0",
         "publisher": "Werkraum",
         "summary": "Lokale Videos schneiden, Ton als MP3 speichern, MP4 erzeugen, fürs Handy verkleinern und Kapitel einzeln speichern.",
-        "description": "Benötigt den aktuellen eingerichteten Video- & Audio-Downloader für das vorhandene ffmpeg. Originaldateien bleiben erhalten. Aufgaben werden nacheinander lokal verarbeitet, sind abbrechbar und erzeugen neue Projektdateien. Keine Anmeldung oder Cloud. Gesprochene Wörter aus Video- und Audiodateien bis 20 Minuten lokal als SRT erkennen: Spracheingabe unter KI → Sprache einrichten und Projekt für KI freigeben. Zeitblöcke bis eine Minute, keine Analyse der Bildinhalte oder Geräusche.",
+        "description": "Benötigt den aktuellen eingerichteten Video- & Audio-Downloader für das vorhandene ffmpeg. Originaldateien bleiben erhalten. Aufgaben werden nacheinander lokal verarbeitet, sind abbrechbar und erzeugen neue Projektdateien. Keine Anmeldung oder Cloud. Gesprochene Wörter aus Video- und Audiodateien bis 20 Minuten lokal als SRT erkennen: Spracheingabe unter KI → Sprache einrichten und Projekt für KI freigeben. Untertitel folgen Sätzen, Pausen und Sprecherwechseln mit wortgenauen Zeiten; mehrere Stimmen erscheinen als „Sprecher 1“, „Sprecher 2“. Keine Analyse der Bildinhalte oder Geräusche.",
         "category": "medien",
         "tone": "subscriptions",
         "glyph": "video",
@@ -1221,7 +1221,7 @@
           "Ausschnitt, MP3, MP4, Handy und Kapitel",
           "Originale bleiben erhalten",
           "Lokale Warteschlange mit Abbruch und Fortschritt",
-          "Gesprochene Wörter lokal als SRT erkennen"
+          "Untertitel lokal mit genauen Zeiten und Sprechern"
         ],
         "permissions": [
           {
@@ -1242,6 +1242,15 @@
         "license": "Teil von Werkraum",
         "sourceUrl": "",
         "changelog": [
+          {
+            "version": "1.2.0",
+            "date": "2026-12-05",
+            "notes": [
+              "Sprache als Text erkennen: Untertitel folgen jetzt Sätzen, Pausen und Sprecherwechseln statt Minutenblöcken, mit wortgenauen Zeiten.",
+              "Mit eingerichteter Spracheingabe (KI → Sprache „Einrichtung prüfen“) werden Stimmen als „Sprecher 1“, „Sprecher 2“ unterschieden.",
+              "Ältere Werkraum-Versionen erzeugen weiter Minutenblöcke."
+            ]
+          },
           {
             "version": "1.1.2",
             "date": "2026-10-14",
@@ -2074,5 +2083,5 @@
       }
     }
   ],
-  "signature": "HFGM6AxCf4IQAX946hmuAlUNwKsGT+pMC276UEgRK27yEB/SaTbdHCViyB0hP6dO+vq0U53xTD/a8bkT22oXDg=="
+  "signature": "aBkF44PPVL2ErfVVWEkOtg+InYo0663gc9xfle/W89h4QpD7+pQDekLHmaoGMOprGwIuoeL69ilfYX86MXI1DQ=="
 }
