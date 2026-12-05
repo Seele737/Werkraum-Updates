@@ -1,7 +1,7 @@
 {
   "format": 1,
   "keyId": "werkraum-2026-1",
-  "generatedAt": "2026-12-05T08:40:49.678Z",
+  "generatedAt": "2026-12-05T14:45:46.844Z",
   "packages": [
     {
       "id": "feeds",
@@ -614,16 +614,16 @@
     },
     {
       "id": "proxmox",
-      "version": "1.0.0",
-      "file": "packages/proxmox-1.0.0.wrx",
-      "size": 27200,
-      "sha256": "c3a396621394a1a5a1214ee164f3d80f5b5d151b31f9ffddb2d81afa55543d68",
+      "version": "1.1.0",
+      "file": "packages/proxmox-1.1.0.wrx",
+      "size": 28064,
+      "sha256": "50d24def5352403900e5ddbff620a8d9c26a55b21f84d2fb833242f522c57764",
       "manifest": {
         "schemaVersion": 2,
         "id": "proxmox",
         "kind": "extension",
         "name": "Proxmox im Blick",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "publisher": "Werkraum",
         "summary": "Der Zustand deines Proxmox-Servers auf einen Blick: laufende VMs und Container, Speicher, letzte Sicherungen. Mit Meldung, wenn etwas ausfällt.",
         "description": "Mit einem Schlüssel, der nur lesen darf, zeigt Werkraum den Zustand deines Proxmox-Servers im Heimnetz: welche virtuellen Maschinen und Container laufen, wie stark Prozessor, Arbeitsspeicher und Speicher belegt sind und wann jeder Gast zuletzt gesichert wurde. Alle fünf Minuten sieht Werkraum von selbst nach und meldet über die Glocke, wenn der Server oder ein Knoten nicht erreichbar ist, eine Maschine stoppt, eine Sicherung fehlschlägt oder ein Speicher voll läuft. Beim Einrichten bestätigst du einmal den Fingerabdruck des Zertifikats; danach geht der Schlüssel nur an genau diesen Server. Das Geheimnis des Schlüssels liegt im Schlüsselspeicher des Betriebssystems (Windows, macOS), nie im Projekt, im Datenordner oder in einem Export. Werkraum schaltet nichts und ändert nichts an deinem Server.",
@@ -672,6 +672,13 @@
         "license": "Teil von Werkraum",
         "sourceUrl": "",
         "changelog": [
+          {
+            "version": "1.1.0",
+            "date": "2026-12-05",
+            "notes": [
+              "Zeigt oben in der Arbeitsanzeige, wie stark die VM deiner KI gerade arbeitet (Prozessor und Arbeitsspeicher)"
+            ]
+          },
           {
             "version": "1.0.0",
             "date": "2026-10-02",
@@ -2083,5 +2090,5 @@
       }
     }
   ],
-  "signature": "aBkF44PPVL2ErfVVWEkOtg+InYo0663gc9xfle/W89h4QpD7+pQDekLHmaoGMOprGwIuoeL69ilfYX86MXI1DQ=="
+  "signature": "uky45Ki2nzI+xmuzyWwVilwN5HAapxFIcK+vziUUrtFVH3p3jEb+QyBTuYYsd1dR1F7xeDgFWI0rlkHFdP1qDw=="
 }
