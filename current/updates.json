@@ -1,7 +1,7 @@
 {
   "format": 1,
   "keyId": "werkraum-2026-1",
-  "generatedAt": "2026-12-06T17:49:09.585Z",
+  "generatedAt": "2026-12-06T19:34:42.904Z",
   "updates": [
     {
       "version": "2.47.0",
@@ -33,7 +33,17 @@
       "sha256": "879a4e89618f5772227e761794770c142af2669650b00ece60323d0834aaf776",
       "kind": "mac-build",
       "minVersion": "0.10.3"
+    },
+    {
+      "version": "2.42.0",
+      "platform": "win32",
+      "arch": "x64",
+      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.42.0/Werkraum-Update-2.42.0.wrup",
+      "size": 125667027,
+      "sha256": "6e20ebc4b8fd7cd27a4ee468d804e7ba15e26b17c52885f374e7a62efb473204",
+      "kind": "nsis",
+      "minVersion": "0.0.0"
     }
   ],
-  "signature": "fN8MD2eQzOBk8dEmC0jT9zKk3RY7jw2p9+KD0WeDONrPpS3VNWPxjMaU4heWBM2960zqQR4sKGG1KStdB6GTAQ=="
+  "signature": "y1jXJ8yTpwdJEutLAyRbJhiGJyWtbERHzknuyaiNzPsg/iUXxZMKrsVd55FVMX1xui3nKyQM/XxYRsQlAucRAw=="
 }
