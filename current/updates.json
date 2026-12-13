@@ -1,36 +1,36 @@
 {
   "format": 1,
   "keyId": "werkraum-2026-1",
-  "generatedAt": "2026-12-12T23:16:20.642Z",
+  "generatedAt": "2026-12-13T08:12:42.578Z",
   "updates": [
     {
-      "version": "2.50.0",
+      "version": "2.51.0",
       "platform": "win32",
       "arch": "x64",
-      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.50.0/Werkraum-Update-2.50.0-code.wrup",
-      "size": 12222909,
-      "sha256": "c3f9b23753ef195632e1f00396bdbb3bba0488b6bd3d63f3dd89ed95c7fac7a3",
+      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.51.0/Werkraum-Update-2.51.0-code.wrup",
+      "size": 12271405,
+      "sha256": "36315fc6f5cac8bdeb9d8fe1644d8517db96262ca46bd8be2720d1959b0db83b",
       "kind": "win-code",
       "minVersion": "2.42.0",
       "runtimeVersion": "44.4.5"
     },
     {
-      "version": "2.50.0",
+      "version": "2.51.0",
       "platform": "darwin",
       "arch": "arm64",
-      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.50.0/Werkraum-Update-2.50.0-mac-arm64.wrup",
-      "size": 13116147,
-      "sha256": "c2ddb9b71b8f637ea0c6162664bde57422bbe67836f486918d68affbb023dd12",
+      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.51.0/Werkraum-Update-2.51.0-mac-arm64.wrup",
+      "size": 13164262,
+      "sha256": "23dbe6805ec95f39efc6c385ecd233b3f05d36b35350ad83dcf4be0ea846b0ac",
       "kind": "mac-build",
       "minVersion": "0.10.3"
     },
     {
-      "version": "2.50.0",
+      "version": "2.51.0",
       "platform": "darwin",
       "arch": "x64",
-      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.50.0/Werkraum-Update-2.50.0-mac-x64.wrup",
-      "size": 13116145,
-      "sha256": "ed8377ad3ab94a3cf557f78827057ab1a2ffb2be2d438245897b141b91f36e9b",
+      "url": "https://github.com/Seele737/Werkraum-Updates/releases/download/v2.51.0/Werkraum-Update-2.51.0-mac-x64.wrup",
+      "size": 13164260,
+      "sha256": "643f9c31319ea960cce94de097ead1305ce164020b22b4363ea59f6b88c920ba",
       "kind": "mac-build",
       "minVersion": "0.10.3"
     },
@@ -45,5 +45,5 @@
       "minVersion": "0.0.0"
     }
   ],
-  "signature": "vDv2F5GxuDw4umXRP6SL5ejVhX81uLyJ90W4HHq11lBpKukL8Z3ZxjIcwQedVGZTkEuSdn0RXF3W9fEkCaK1CQ=="
+  "signature": "Mg8e+Zjn8orLG74HmI5SRthrYVx3imvxT3zpY4N5fJIgqpyTYWbAQiNLi6kwWokk2bfUkQW7MYYmETJWJ2zUBw=="
 }
