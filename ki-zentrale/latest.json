@@ -1,16 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.4.0",
-  "datei": "ki-zentrale-1.4.0.tar.gz",
-  "groesse": 206122,
-  "sha256": "3d579dfc8834307a2774ca217110cc3e7b8897588d5543cbdeb175b9028e8c81",
+  "version": "1.5.0",
+  "datei": "ki-zentrale-1.5.0.tar.gz",
+  "groesse": 209471,
+  "sha256": "b9f58bcafe735d87b067c7d9faa36e080913b10822b683601d0a5147de0b4de2",
   "schluessel": "werkraum-2026-1",
-  "signatur": "3WojSi0rPqmNUYn3Fm1a9GZtTHSomJR7ofkjcNe6mDrCMOeg6KLhxoOyIibZSNUhpuYFc0MbI0CgUozB/mLpBQ==",
+  "signatur": "2itxmJlfKQLAaM6rIhV1TmzJaF+MknXK2uVFSYwiWM6qMftOjxTd7yI1DEu+oFTDmWIWLEliyBjHfNpOwb4bCg==",
   "datum": "2026-12-15",
   "notizen": [
-    "Bild-KI: Bilder malen und Fotos bearbeiten – die Zentrale schaltet KoboldCpp dafür selbst auf die Bild-KI und danach immer zurück zum Sprachmodell.",
-    "Deine Sprach-KI schreibt vorher eine genaue Bildbeschreibung; mehrere Wünsche werden in einem Durchgang erledigt.",
-    "Werkraum (Chat und Telegram) nutzt das über die neue Schnittstelle /api/v1/bild."
+    "Modell-Tags: Unter jedem Modell steht, wofür es da ist – 💬 Chat, 🎨 Bild erstellen, 🖌️ Bild bearbeiten, 👁️ Sehen, ⌨️ Code, 🎤 Sprache → Text und mehr. Automatisch am Dateinamen erkannt.",
+    "Mit ✎ eigene Tags setzen (z. B. „Telegram“); sie ersetzen die erkannten, „Wieder automatisch“ setzt zurück."
   ],
-  "installer": "ki-zentrale-install-1.4.0.sh"
+  "installer": "ki-zentrale-install-1.5.0.sh"
 }
