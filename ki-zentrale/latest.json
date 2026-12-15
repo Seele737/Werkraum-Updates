@@ -1,16 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.3.0",
-  "datei": "ki-zentrale-1.3.0.tar.gz",
-  "groesse": 92633,
-  "sha256": "74bc90a9363a3c35109e30516a9ba8417c711c142acca6d446f2eb7ca1a62c30",
+  "version": "1.3.1",
+  "datei": "ki-zentrale-1.3.1.tar.gz",
+  "groesse": 93046,
+  "sha256": "09c2ec0c05bd6ec479cb50e42102159813602a82c701623ac8676020cad29ee5",
   "schluessel": "werkraum-2026-1",
-  "signatur": "XIRrVHeYsaZxOqyRj7xNJb9zU5tSmEcSuP4ApgxHmeMM2tqZw5vKlzKPcCDg72l2VIE8L91sYFeq2vyhYph+AA==",
+  "signatur": "SV9wN2OC+SssE93M4m2DRAQssOu9M+fBU/7OurOL9xxJB+l1pH6J5hpD80/bfxhjDuCSvPB/NKEZkEVESUn/BA==",
   "datum": "2026-12-15",
   "notizen": [
-    "Herunterfahren mit Auswahl: mehrere VMs und Container auf einmal herunterfahren – auf beiden Proxmox-Hosts.",
-    "Einmalig später herunterfahren: jetzt, in 15/30/60/120 Minuten oder um eine Uhrzeit; oben läuft ein Countdown, abbrechen geht jederzeit.",
-    "Danach auf Wunsch den KI-PC in Bereitschaft legen oder ausschalten – auch die Knöpfe unter „Energie“ fragen jetzt, was mit herunterfahren soll."
+    "Der Proxmox-Server, auf dem die KI-Zentrale läuft, bleibt immer an: kein Knopf, kein Plan und keine Schnittstelle kann ihn ausschalten – sichtbar als „🔒 bleibt immer an“.",
+    "Ausschalten oder schlafen legen geht nur beim KI-PC; auf dem Server lassen sich weiterhin einzelne VMs und Container schalten."
   ],
-  "installer": "ki-zentrale-install-1.3.0.sh"
+  "installer": "ki-zentrale-install-1.3.1.sh"
 }
