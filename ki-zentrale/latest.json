@@ -1,0 +1,16 @@
+{
+  "produkt": "ki-zentrale",
+  "version": "1.3.0",
+  "datei": "ki-zentrale-1.3.0.tar.gz",
+  "groesse": 92633,
+  "sha256": "74bc90a9363a3c35109e30516a9ba8417c711c142acca6d446f2eb7ca1a62c30",
+  "schluessel": "werkraum-2026-1",
+  "signatur": "XIRrVHeYsaZxOqyRj7xNJb9zU5tSmEcSuP4ApgxHmeMM2tqZw5vKlzKPcCDg72l2VIE8L91sYFeq2vyhYph+AA==",
+  "datum": "2026-12-15",
+  "notizen": [
+    "Herunterfahren mit Auswahl: mehrere VMs und Container auf einmal herunterfahren – auf beiden Proxmox-Hosts.",
+    "Einmalig später herunterfahren: jetzt, in 15/30/60/120 Minuten oder um eine Uhrzeit; oben läuft ein Countdown, abbrechen geht jederzeit.",
+    "Danach auf Wunsch den KI-PC in Bereitschaft legen oder ausschalten – auch die Knöpfe unter „Energie“ fragen jetzt, was mit herunterfahren soll."
+  ],
+  "installer": "ki-zentrale-install-1.3.0.sh"
+}
