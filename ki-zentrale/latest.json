@@ -1,14 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.6.3",
-  "datei": "ki-zentrale-1.6.3.tar.gz",
-  "groesse": 217255,
-  "sha256": "ce9febb9e113d8b938851eeb6b99c0c8906ba45b76bd674b356faf62f67c83e3",
+  "version": "1.6.4",
+  "datei": "ki-zentrale-1.6.4.tar.gz",
+  "groesse": 217321,
+  "sha256": "9c34da994470a4ef5b933a87132ab747551a53ec00fbc2442882f600fe0bb784",
   "schluessel": "werkraum-2026-1",
-  "signatur": "DYf8IlRjhvqhnyI+NoDqChd4PmU8gejVdRufQwPC9YgaMmgVUjhv/pZTyX25ZbziwjC6BSMZ3Q0n4Ss8WqjWAw==",
+  "signatur": "yI6Tr7TLQyVNCtO7773oavd3LFjAAvWeVN2Rm8pX2Sh8y50WGgDM88kjLAZaRaFgKFELUg6/Ak1GFwqTj0HxDg==",
   "datum": "2026-12-16",
   "notizen": [
-    "Private Bildwünsche (VW-Privatmodus): Wunsch und Beschreibung kommen nicht ins Protokoll der Zentrale, das Bild und die Fotos werden gleich nach dem Abholen gelöscht (spätestens nach 10 Minuten)."
+    "Die KI auf dem KI-PC schreibt Fragen und Antworten nicht mehr in das Systemprotokoll der VM (KoboldCpp startet mit „quiet“). Zeiten und Fehler stehen weiter drin. Gilt ab dem nächsten Start der KI."
   ],
-  "installer": "ki-zentrale-install-1.6.3.sh"
+  "installer": "ki-zentrale-install-1.6.4.sh"
 }
