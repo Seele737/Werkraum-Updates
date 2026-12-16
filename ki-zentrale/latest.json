@@ -1,14 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.6.2",
-  "datei": "ki-zentrale-1.6.2.tar.gz",
-  "groesse": 217054,
-  "sha256": "9052c2fc51484fab6fcf6255ba5a6a63cf5d86a8866e84b6751853159f1659bb",
+  "version": "1.6.3",
+  "datei": "ki-zentrale-1.6.3.tar.gz",
+  "groesse": 217255,
+  "sha256": "ce9febb9e113d8b938851eeb6b99c0c8906ba45b76bd674b356faf62f67c83e3",
   "schluessel": "werkraum-2026-1",
-  "signatur": "yl5RF6ZYOOLXd+xYQrsl0uq9f3svPEfwC8jVZnbodcMx2Thg0V1bAiZeQnhC60IH74vAKKchG4luiYIKC5QLAw==",
+  "signatur": "DYf8IlRjhvqhnyI+NoDqChd4PmU8gejVdRufQwPC9YgaMmgVUjhv/pZTyX25ZbziwjC6BSMZ3Q0n4Ss8WqjWAw==",
   "datum": "2026-12-16",
   "notizen": [
-    "Bildwunsch bei schlafendem KI-PC: Die Zentrale nimmt den Auftrag jetzt an, weckt den PC und malt dann – statt fälschlich „keine Bild-KI eingerichtet“ zu melden."
+    "Private Bildwünsche (VW-Privatmodus): Wunsch und Beschreibung kommen nicht ins Protokoll der Zentrale, das Bild und die Fotos werden gleich nach dem Abholen gelöscht (spätestens nach 10 Minuten)."
   ],
-  "installer": "ki-zentrale-install-1.6.2.sh"
+  "installer": "ki-zentrale-install-1.6.3.sh"
 }
