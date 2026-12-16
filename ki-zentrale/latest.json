@@ -1,17 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.7.0",
-  "datei": "ki-zentrale-1.7.0.tar.gz",
-  "groesse": 219331,
-  "sha256": "cf4c39ac3b71d89588e52a7b10ed9106a74a097900b5416206a4b0c66676b137",
+  "version": "1.8.0",
+  "datei": "ki-zentrale-1.8.0.tar.gz",
+  "groesse": 222427,
+  "sha256": "0291424e2a4075a24f6f46921f1edd61afcaf3cc18e2957697f9ae3af8dd95c9",
   "schluessel": "werkraum-2026-1",
-  "signatur": "zZo0kOR2ocWtNRKGBkx8wAZ2kRgI+dvqP/894/pGZ2fQyqpHJEj9sX/kYTE4mBhjH3hx5mreAN/4O3+L7m1SCQ==",
+  "signatur": "2FZVMbjEXpF1J4sePcifpohbplGg7Bd9U7rpEYHsVDXw+AdE4aoxVP+bbojgNO1Ng5w3whq6gwqOWexwpYQBDA==",
   "datum": "2026-12-16",
   "notizen": [
-    "Oben in der Leiste: „KI arbeitet“ oder „KI ruht seit …“ – und mit Schlafen bei Nichtbenutzung ein Countdown „💤 in 12:34“ bis der KI-PC einschläft. Klappt ein Versuch nicht (z. B. weil ein anderer Gast läuft), zeigt der Countdown ⚠ mit dem Grund.",
-    "Schlafarten richtiggestellt: Gemessen braucht der KI-PC wach und untätig etwa 80 W, in Bereitschaft (Tiefschlaf) zeigt die Steckdose 0 W – Grafikkarte, Prozessor und Platten sind dann aus. Wach in ca. 15 s, die KI antwortet nach etwa 1 Minute.",
-    "Die Steckdose schaltet keine Automatik mehr; war sie als Schlafart gewählt, gilt jetzt „Ausschalten“. Von Hand geht sie weiter.",
-    "Bild-KI-Schnellmodus: Liegt eine Lightning-Datei (z. B. „…Lightning-4steps….safetensors“) im Bildordner, rechnet die Bild-KI 4–8 statt 20 Schritte – etwa 3–5-mal schneller."
+    "Zweites Bildmodell: SDXL-Modelle im Unterordner „sdxl“ des Bildordners (z. B. LUSTIFY V9) sind im Tab „KI & Modelle“ unter „Bild malen“ wählbar – nur von Hand, nie automatisch. Qwen-Image bleibt Standard für Werkraum und Telegram.",
+    "Für SDXL einstellbar: Größe (Standard 1024×1024), Schritte, CFG und Sampler. SDXL-Modelle können nur malen, nicht bearbeiten.",
+    "Immer nur ein Modell im Grafikspeicher: Wünsche an verschiedene Bildmodelle laufen nacheinander in getrennten Durchgängen, danach zurück zum Sprachmodell."
   ],
-  "installer": "ki-zentrale-install-1.7.0.sh"
+  "installer": "ki-zentrale-install-1.8.0.sh"
 }
