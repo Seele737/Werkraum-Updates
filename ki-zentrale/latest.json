@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.5.0",
-  "datei": "ki-zentrale-1.5.0.tar.gz",
-  "groesse": 209471,
-  "sha256": "b9f58bcafe735d87b067c7d9faa36e080913b10822b683601d0a5147de0b4de2",
+  "version": "1.6.1",
+  "datei": "ki-zentrale-1.6.1.tar.gz",
+  "groesse": 216898,
+  "sha256": "a5e3e16869b1afea2d20b890a2b1c9dbc81a275f683dc86a854afe35260136e5",
   "schluessel": "werkraum-2026-1",
-  "signatur": "2itxmJlfKQLAaM6rIhV1TmzJaF+MknXK2uVFSYwiWM6qMftOjxTd7yI1DEu+oFTDmWIWLEliyBjHfNpOwb4bCg==",
-  "datum": "2026-12-15",
+  "signatur": "4UYKKQ1Dwak5Nvlmd1s8CiuX8m8oTJDRrTB+ocCgGEjGV56EUOkT2EtDTsGbkdDwcNNxjV6BkO7riP7aAXH3AA==",
+  "datum": "2026-12-16",
   "notizen": [
-    "Modell-Tags: Unter jedem Modell steht, wofür es da ist – 💬 Chat, 🎨 Bild erstellen, 🖌️ Bild bearbeiten, 👁️ Sehen, ⌨️ Code, 🎤 Sprache → Text und mehr. Automatisch am Dateinamen erkannt.",
-    "Mit ✎ eigene Tags setzen (z. B. „Telegram“); sie ersetzen die erkannten, „Wieder automatisch“ setzt zurück."
+    "Fotos verbinden: Die Bild-KI nimmt jetzt bis zu 3 Fotos auf einmal – z. B. „setz die Flasche aus Bild 2 in Bild 1“. Das erste Foto ist die Grundlage, die anderen dienen als Vorlage.",
+    "Seit 1.6.0: Helfer neben der KI (Sehen, Hören, Suchen, Sprechen, Hochskalieren) werden nur geladen, wenn sie in den Speicher passen – zuerst Grafikkarte, sonst Arbeitsspeicher."
   ],
-  "installer": "ki-zentrale-install-1.5.0.sh"
+  "installer": "ki-zentrale-install-1.6.1.sh"
 }
