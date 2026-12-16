@@ -1,14 +1,17 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.6.4",
-  "datei": "ki-zentrale-1.6.4.tar.gz",
-  "groesse": 217321,
-  "sha256": "9c34da994470a4ef5b933a87132ab747551a53ec00fbc2442882f600fe0bb784",
+  "version": "1.7.0",
+  "datei": "ki-zentrale-1.7.0.tar.gz",
+  "groesse": 219331,
+  "sha256": "cf4c39ac3b71d89588e52a7b10ed9106a74a097900b5416206a4b0c66676b137",
   "schluessel": "werkraum-2026-1",
-  "signatur": "yI6Tr7TLQyVNCtO7773oavd3LFjAAvWeVN2Rm8pX2Sh8y50WGgDM88kjLAZaRaFgKFELUg6/Ak1GFwqTj0HxDg==",
+  "signatur": "zZo0kOR2ocWtNRKGBkx8wAZ2kRgI+dvqP/894/pGZ2fQyqpHJEj9sX/kYTE4mBhjH3hx5mreAN/4O3+L7m1SCQ==",
   "datum": "2026-12-16",
   "notizen": [
-    "Die KI auf dem KI-PC schreibt Fragen und Antworten nicht mehr in das Systemprotokoll der VM (KoboldCpp startet mit „quiet“). Zeiten und Fehler stehen weiter drin. Gilt ab dem nächsten Start der KI."
+    "Oben in der Leiste: „KI arbeitet“ oder „KI ruht seit …“ – und mit Schlafen bei Nichtbenutzung ein Countdown „💤 in 12:34“ bis der KI-PC einschläft. Klappt ein Versuch nicht (z. B. weil ein anderer Gast läuft), zeigt der Countdown ⚠ mit dem Grund.",
+    "Schlafarten richtiggestellt: Gemessen braucht der KI-PC wach und untätig etwa 80 W, in Bereitschaft (Tiefschlaf) zeigt die Steckdose 0 W – Grafikkarte, Prozessor und Platten sind dann aus. Wach in ca. 15 s, die KI antwortet nach etwa 1 Minute.",
+    "Die Steckdose schaltet keine Automatik mehr; war sie als Schlafart gewählt, gilt jetzt „Ausschalten“. Von Hand geht sie weiter.",
+    "Bild-KI-Schnellmodus: Liegt eine Lightning-Datei (z. B. „…Lightning-4steps….safetensors“) im Bildordner, rechnet die Bild-KI 4–8 statt 20 Schritte – etwa 3–5-mal schneller."
   ],
-  "installer": "ki-zentrale-install-1.6.4.sh"
+  "installer": "ki-zentrale-install-1.7.0.sh"
 }
