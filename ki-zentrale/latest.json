@@ -1,16 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.8.0",
-  "datei": "ki-zentrale-1.8.0.tar.gz",
-  "groesse": 222427,
-  "sha256": "0291424e2a4075a24f6f46921f1edd61afcaf3cc18e2957697f9ae3af8dd95c9",
+  "version": "1.8.1",
+  "datei": "ki-zentrale-1.8.1.tar.gz",
+  "groesse": 222677,
+  "sha256": "87062e9e4111ee03a135d55f8bf0b8a65b27c2c2ea5bbe5cce247241e7543134",
   "schluessel": "werkraum-2026-1",
-  "signatur": "2FZVMbjEXpF1J4sePcifpohbplGg7Bd9U7rpEYHsVDXw+AdE4aoxVP+bbojgNO1Ng5w3whq6gwqOWexwpYQBDA==",
+  "signatur": "CampYWVf74y2FRU9GxCJh2x1f2XIe3+1PigWAzlz/BWlDTPl1ysv/FQKyNA7spKbZo76eQR00sqM4ALnmBJHAQ==",
   "datum": "2026-12-16",
   "notizen": [
-    "Zweites Bildmodell: SDXL-Modelle im Unterordner „sdxl“ des Bildordners (z. B. LUSTIFY V9) sind im Tab „KI & Modelle“ unter „Bild malen“ wählbar – nur von Hand, nie automatisch. Qwen-Image bleibt Standard für Werkraum und Telegram.",
-    "Für SDXL einstellbar: Größe (Standard 1024×1024), Schritte, CFG und Sampler. SDXL-Modelle können nur malen, nicht bearbeiten.",
-    "Immer nur ein Modell im Grafikspeicher: Wünsche an verschiedene Bildmodelle laufen nacheinander in getrennten Durchgängen, danach zurück zum Sprachmodell."
+    "Unter „Modell wählen“ steht jetzt, welche Bildmodelle es gibt (z. B. Qwen-Image, LUSTIFY V9), mit Link zur Karte „Bild malen“ – dort werden sie ausgewählt.",
+    "Das Eingabefeld bei „Bild malen“ ist jetzt dunkel wie der Rest."
   ],
-  "installer": "ki-zentrale-install-1.8.0.sh"
+  "installer": "ki-zentrale-install-1.8.1.sh"
 }
