@@ -1,15 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.6.1",
-  "datei": "ki-zentrale-1.6.1.tar.gz",
-  "groesse": 216898,
-  "sha256": "a5e3e16869b1afea2d20b890a2b1c9dbc81a275f683dc86a854afe35260136e5",
+  "version": "1.6.2",
+  "datei": "ki-zentrale-1.6.2.tar.gz",
+  "groesse": 217054,
+  "sha256": "9052c2fc51484fab6fcf6255ba5a6a63cf5d86a8866e84b6751853159f1659bb",
   "schluessel": "werkraum-2026-1",
-  "signatur": "4UYKKQ1Dwak5Nvlmd1s8CiuX8m8oTJDRrTB+ocCgGEjGV56EUOkT2EtDTsGbkdDwcNNxjV6BkO7riP7aAXH3AA==",
+  "signatur": "yl5RF6ZYOOLXd+xYQrsl0uq9f3svPEfwC8jVZnbodcMx2Thg0V1bAiZeQnhC60IH74vAKKchG4luiYIKC5QLAw==",
   "datum": "2026-12-16",
   "notizen": [
-    "Fotos verbinden: Die Bild-KI nimmt jetzt bis zu 3 Fotos auf einmal – z. B. „setz die Flasche aus Bild 2 in Bild 1“. Das erste Foto ist die Grundlage, die anderen dienen als Vorlage.",
-    "Seit 1.6.0: Helfer neben der KI (Sehen, Hören, Suchen, Sprechen, Hochskalieren) werden nur geladen, wenn sie in den Speicher passen – zuerst Grafikkarte, sonst Arbeitsspeicher."
+    "Bildwunsch bei schlafendem KI-PC: Die Zentrale nimmt den Auftrag jetzt an, weckt den PC und malt dann – statt fälschlich „keine Bild-KI eingerichtet“ zu melden."
   ],
-  "installer": "ki-zentrale-install-1.6.1.sh"
+  "installer": "ki-zentrale-install-1.6.2.sh"
 }
