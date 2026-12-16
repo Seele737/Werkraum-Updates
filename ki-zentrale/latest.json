@@ -1,15 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.8.1",
-  "datei": "ki-zentrale-1.8.1.tar.gz",
-  "groesse": 222677,
-  "sha256": "87062e9e4111ee03a135d55f8bf0b8a65b27c2c2ea5bbe5cce247241e7543134",
+  "version": "1.8.2",
+  "datei": "ki-zentrale-1.8.2.tar.gz",
+  "groesse": 222909,
+  "sha256": "5e042f78a81b2c6e1a6816bd713c1f7bc6051edc0f1b848e8fd5f4854b080510",
   "schluessel": "werkraum-2026-1",
-  "signatur": "CampYWVf74y2FRU9GxCJh2x1f2XIe3+1PigWAzlz/BWlDTPl1ysv/FQKyNA7spKbZo76eQR00sqM4ALnmBJHAQ==",
+  "signatur": "mjNpBSPcRAyr316r0ZSJzUBH4zMCPaI1iP+zKFuiGtqmQW710XkVVHCca9GlysrXeszSI/gnMHb035SKfISvDQ==",
   "datum": "2026-12-16",
   "notizen": [
-    "Unter „Modell wählen“ steht jetzt, welche Bildmodelle es gibt (z. B. Qwen-Image, LUSTIFY V9), mit Link zur Karte „Bild malen“ – dort werden sie ausgewählt.",
-    "Das Eingabefeld bei „Bild malen“ ist jetzt dunkel wie der Rest."
+    "Dateien im Bildordner werden richtig erkannt: Qwen2.5-VL ist dort der „Bild-Textteil“ der Bild-KI (nicht mehr „Chat“), sein mmproj der „Bild-Sehteil“. Eigene Tags gelten weiter vorrangig."
   ],
-  "installer": "ki-zentrale-install-1.8.1.sh"
+  "installer": "ki-zentrale-install-1.8.2.sh"
 }
