@@ -1,14 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.8.2",
-  "datei": "ki-zentrale-1.8.2.tar.gz",
-  "groesse": 222909,
-  "sha256": "5e042f78a81b2c6e1a6816bd713c1f7bc6051edc0f1b848e8fd5f4854b080510",
+  "version": "1.8.3",
+  "datei": "ki-zentrale-1.8.3.tar.gz",
+  "groesse": 224652,
+  "sha256": "d00c9361b72e621b4abc30ebeceec0e6506b5b6888f198c432adeaa6e2a3b10d",
   "schluessel": "werkraum-2026-1",
-  "signatur": "mjNpBSPcRAyr316r0ZSJzUBH4zMCPaI1iP+zKFuiGtqmQW710XkVVHCca9GlysrXeszSI/gnMHb035SKfISvDQ==",
+  "signatur": "wdrgU1gp5kgFujJLLknOSvRQrM1bPhK+Un6G83YT1BCVQluBoWodYE3w8ZabUUqY2nwXGc0AJSzzPkDQZgXIBg==",
   "datum": "2026-12-16",
   "notizen": [
-    "Dateien im Bildordner werden richtig erkannt: Qwen2.5-VL ist dort der „Bild-Textteil“ der Bild-KI (nicht mehr „Chat“), sein mmproj der „Bild-Sehteil“. Eigene Tags gelten weiter vorrangig."
+    "„Alle Modelle in der VM“ zeigt jetzt auch Bildmodelle wie LUSTIFY V9 (.safetensors), nicht nur GGUF-Dateien.",
+    "Zusatzmodelle stehen eingerückt unter ihrem Hauptmodell, mit „🧩 Zusatz für …“: Bild-Textteil, Bild-Sehteil, VAE und Schnellmodus gehören zu Qwen-Image, mmproj-Dateien zum Sprachmodell daneben. Darüber steht, wie viele Modelle und Zusätze es gibt.",
+    "Handy: Die Modellübersicht wird zu gut lesbaren Karten statt einer breiten Tabelle. Auch die Karten unter „Helfer neben der KI“ und „Modell wählen“ nutzen jetzt die volle Breite."
   ],
-  "installer": "ki-zentrale-install-1.8.2.sh"
+  "installer": "ki-zentrale-install-1.8.3.sh"
 }
