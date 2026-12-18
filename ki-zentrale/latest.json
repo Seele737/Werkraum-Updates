@@ -1,16 +1,17 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.8.3",
-  "datei": "ki-zentrale-1.8.3.tar.gz",
-  "groesse": 224652,
-  "sha256": "d00c9361b72e621b4abc30ebeceec0e6506b5b6888f198c432adeaa6e2a3b10d",
+  "version": "1.9.0",
+  "datei": "ki-zentrale-1.9.0.tar.gz",
+  "groesse": 239271,
+  "sha256": "64713926b959892abaacdab715102cf9843b665f84bd1e8f6b3a58018cddbc45",
   "schluessel": "werkraum-2026-1",
-  "signatur": "wdrgU1gp5kgFujJLLknOSvRQrM1bPhK+Un6G83YT1BCVQluBoWodYE3w8ZabUUqY2nwXGc0AJSzzPkDQZgXIBg==",
-  "datum": "2026-12-16",
+  "signatur": "d7sNDt6snugki8OXhyJSYM5DAxJGPHZMhuCMByOoeksdfshzdSRViEYUOn2XFPT+37K/pNI9AeWJk7mj1/x4Bw==",
+  "datum": "2026-12-18",
   "notizen": [
-    "„Alle Modelle in der VM“ zeigt jetzt auch Bildmodelle wie LUSTIFY V9 (.safetensors), nicht nur GGUF-Dateien.",
-    "Zusatzmodelle stehen eingerückt unter ihrem Hauptmodell, mit „🧩 Zusatz für …“: Bild-Textteil, Bild-Sehteil, VAE und Schnellmodus gehören zu Qwen-Image, mmproj-Dateien zum Sprachmodell daneben. Darüber steht, wie viele Modelle und Zusätze es gibt.",
-    "Handy: Die Modellübersicht wird zu gut lesbaren Karten statt einer breiten Tabelle. Auch die Karten unter „Helfer neben der KI“ und „Modell wählen“ nutzen jetzt die volle Breite."
+    "Neuer Bereich „Downloads“: Modelle von Hugging Face per Link oder Suche holen. Die Dateien laden direkt in die VM, werden mit der Prüfsumme geprüft und landen im passenden Ordner (Sprachmodelle, Bild-KI, SDXL oder Helfer) – danach stehen sie unter „KI & Modelle“ und in Werkraum bereit.",
+    "Anhalten, Fortsetzen (macht dort weiter, wo er war) und Abbrechen. Geteilte Modelle kommen immer vollständig. Vor dem Start prüft die Zentrale den freien Platz.",
+    "Schläft der KI-PC, weckt ihn ein neuer Download. Solange etwas lädt, schläft er nicht automatisch ein.",
+    "Privat: Den Bereich sieht nur der Admin-Zugang, Modellnamen kommen in keine Meldung. Ein Hugging-Face-Schlüssel für gesperrte Modelle liegt nur in der VM und wird nie wieder angezeigt."
   ],
-  "installer": "ki-zentrale-install-1.8.3.sh"
+  "installer": "ki-zentrale-install-1.9.0.sh"
 }
