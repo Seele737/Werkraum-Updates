@@ -1,17 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.12.0",
-  "datei": "ki-zentrale-1.12.0.tar.gz",
-  "groesse": 328079,
-  "sha256": "e88b94d826bfc2ee7d19f67f95ef3a0b0fa9818b0bc6680e4984d5468c05099a",
+  "version": "1.12.1",
+  "datei": "ki-zentrale-1.12.1.tar.gz",
+  "groesse": 328100,
+  "sha256": "fd632ea8967ec56d707e5abf2e7540126dad1a993c3b5d7ec9c1bfe1bef7473b",
   "schluessel": "werkraum-2026-1",
-  "signatur": "Alz7BikLBOkD518LReGOmJ10OhhbmId43PY91sA7gG+IRb69GKG5tc8VZbZaHg2+xvzEEETad0t0aw40Zg/sBQ==",
+  "signatur": "0SXYcWonPAchaDbaVwKK0mlP54nfxXA3B37IJWTlozp77pZe08Ol5ZK8I91xLe3HOwXdTyUDWF9iqIkvykNVCw==",
   "datum": "2026-12-18",
   "notizen": [
-    "⟲ KI zurücksetzen: Hängt die KI nach einem Modell- oder Bildwechsel, bricht der Knopf alles ab und startet KoboldCpp hart neu. „Sicherer Start“ nimmt das ursprüngliche Modell ohne Profil und Helfer. Auch in VW.",
-    "Stürzt KoboldCpp beim Wechsel immer wieder ab, merkt die Zentrale das nach Sekunden statt nach 10 Minuten und schaltet zurück. Bildmodelle, die so nicht laden (z. B. Flux ohne Zusatzdateien), werden markiert und nicht mehr versucht.",
-    "„Alle Modelle in der VM“ findet jetzt auch Modelle auf eigenen Platten (z. B. /mnt/modelle). Lesbare Namen, Gruppen, wofür jedes Modell da ist und woher es heruntergeladen wurde.",
-    "Handy: Tabellen werden zu Karten, lange Adressen brechen sauber um."
+    "Kleine Korrektur: Die Absturz-Erkennung und „KI zurücksetzen“ legen den neuen Helfer in der VM selbst ab, auch wenn sie als Erstes benutzt werden."
   ],
-  "installer": "ki-zentrale-install-1.12.0.sh"
+  "installer": "ki-zentrale-install-1.12.1.sh"
 }
