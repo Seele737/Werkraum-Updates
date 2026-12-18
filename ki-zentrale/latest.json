@@ -1,18 +1,21 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.10.0",
-  "datei": "ki-zentrale-1.10.0.tar.gz",
-  "groesse": 293998,
-  "sha256": "7a5a026e872b0f51e525f5e9238b5394bab884b77df9c558fdac41d882b93806",
+  "version": "1.11.0",
+  "datei": "ki-zentrale-1.11.0.tar.gz",
+  "groesse": 316207,
+  "sha256": "642f6ca9a5d4cccd87fbc5e30952d32115ef182fdf65af09b1a4d2b6b2498732",
   "schluessel": "werkraum-2026-1",
-  "signatur": "0XSyp/PIXPtgz2rKAHniz+UDGDNuk2I+MhWyDlayizZJDYy03L/Koky4i+ezI5DlFDLSXyA07uxh8JKO0eP8AQ==",
+  "signatur": "z3TidMNnx/6h6EnvU2f2oN/jgnztJRhRX/0SkvJkYXk9uN3u5Tw2j9wtuiTiwNwmRnjVQq1zlb/oyHJxTJNpAQ==",
   "datum": "2026-12-18",
   "notizen": [
-    "Neu: ⚙ neben jedem Modell unter „KI & Modelle“ öffnet die Modellverwaltung – Art (Sprache, Bild, Sehen, Hören …), Architektur, Hersteller, Format, Quantisierung, Speicherbedarf und ob es auf die Grafikkarte passt (als Schätzung gekennzeichnet).",
-    "Eigene Einstellungen und Profile je Modell (z. B. Schnell, Ausgewogen, Maximale Qualität, Wenig VRAM, Fotorealistisch oder eigene). Jede Einstellung hat „Standard / Automatisch“ und ein ⓘ mit Wirkung auf Qualität, Tempo und Speicher. Was KoboldCpp nicht kann, ist gesperrt und sagt warum.",
-    "Die Werte wirken wirklich: Ladeeinstellungen (Kontext, GPU-Layer, KV-Cache, Flash Attention, VAE-Tiling, Offloading …) beim Start von KoboldCpp, Anfragewerte (Temperature, Top-P, Schritte, Sampler, CFG, Distilled Guidance …) bei jeder Anfrage. Startet KoboldCpp mit einem Profil nicht, startet die Zentrale es ohne – gespeichert bleibt alles.",
-    "Herstellerempfehlung aus der Model Card (Hugging Face oder eingefügter Text) lesen: deutsche und englische Begriffe, mehrdeutige Werte als ungeprüfter Vorschlag, unbekannte Sampler wie „Flux Realistic“ als fehlend gemeldet statt ersetzt.",
-    "„Konfiguration testen“ misst Ladezeit, Antwortzeit, Tokens/s bzw. Zeit je Bild und Speicher, erkennt Speicherfehler, stellt danach den vorherigen Start wieder her und macht Vorschläge – ohne etwas zu speichern. Profile lassen sich duplizieren, exportieren und importieren."
+    "Anmelden mit Benutzer und Passwort: Benutzer „admin“, Passwort ist dein bisheriger Admin-Schlüssel. Der alte Weg nur mit Schlüssel geht weiter.",
+    "Meldungen: einzeln löschen (✕), mehrere auswählen oder alle passenden löschen. Filter nach Suchtext, Absender und KI-Modell (z. B. alle Meldungen zu Qwen3).",
+    "„Alle Modelle in der VM“ findet jetzt alles, was wirklich dort liegt (auch Whisper-.bin, LoRA, .pth/.ckpt/ONNX), und zeigt die Liste auch, wenn der KI-PC schläft. Filter nach Sprache/Bild/Helfer, Tag und Suchtext. ✎ je Modell: Tags, Zuordnung („Zusatz für …“ oder eigenständig) und eine private Bemerkung nur für dich.",
+    "Oben steht immer, welches Modell gerade geladen ist – im Bildmodus das Bildmodell. Wählst du in VW ein Bildmodell, sieht die Zentrale das sofort.",
+    "Wach halten: Die Dauer wählst du jedes Mal selbst (15 Min bis 24 Std oder bis zu einer Uhrzeit).",
+    "Downloads: „Meine geladenen Modelle“ zeigt alles, was du selbst geholt hast – mit „Komplett löschen“ (Datei weg, Platz frei).",
+    "🩺 Selbsttest: prüft Schritt für Schritt KI-PC, VM, Gastagent, KoboldCpp, Sprach-KI, Bilddateien, Speicher und letzte Fehler – auf Wunsch mit Probebild – und sagt, wo das Problem wahrscheinlich liegt.",
+    "🌐 Übersetzer: Rechtschreibung (Deutsch/Englisch) korrigieren, Text übersetzen, und für Modelle, die Englisch besser können, eine Englisch-Brücke (Frage → Englisch, Antwort → Deutsch) oder „KI antwortet immer auf Deutsch“. Gilt für Werkraum (über die Zentrale) und VW."
   ],
-  "installer": "ki-zentrale-install-1.10.0.sh"
+  "installer": "ki-zentrale-install-1.11.0.sh"
 }
