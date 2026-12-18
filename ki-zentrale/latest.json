@@ -1,17 +1,18 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.9.0",
-  "datei": "ki-zentrale-1.9.0.tar.gz",
-  "groesse": 239271,
-  "sha256": "64713926b959892abaacdab715102cf9843b665f84bd1e8f6b3a58018cddbc45",
+  "version": "1.10.0",
+  "datei": "ki-zentrale-1.10.0.tar.gz",
+  "groesse": 293998,
+  "sha256": "7a5a026e872b0f51e525f5e9238b5394bab884b77df9c558fdac41d882b93806",
   "schluessel": "werkraum-2026-1",
-  "signatur": "d7sNDt6snugki8OXhyJSYM5DAxJGPHZMhuCMByOoeksdfshzdSRViEYUOn2XFPT+37K/pNI9AeWJk7mj1/x4Bw==",
+  "signatur": "0XSyp/PIXPtgz2rKAHniz+UDGDNuk2I+MhWyDlayizZJDYy03L/Koky4i+ezI5DlFDLSXyA07uxh8JKO0eP8AQ==",
   "datum": "2026-12-18",
   "notizen": [
-    "Neuer Bereich „Downloads“: Modelle von Hugging Face per Link oder Suche holen. Die Dateien laden direkt in die VM, werden mit der Prüfsumme geprüft und landen im passenden Ordner (Sprachmodelle, Bild-KI, SDXL oder Helfer) – danach stehen sie unter „KI & Modelle“ und in Werkraum bereit.",
-    "Anhalten, Fortsetzen (macht dort weiter, wo er war) und Abbrechen. Geteilte Modelle kommen immer vollständig. Vor dem Start prüft die Zentrale den freien Platz.",
-    "Schläft der KI-PC, weckt ihn ein neuer Download. Solange etwas lädt, schläft er nicht automatisch ein.",
-    "Privat: Den Bereich sieht nur der Admin-Zugang, Modellnamen kommen in keine Meldung. Ein Hugging-Face-Schlüssel für gesperrte Modelle liegt nur in der VM und wird nie wieder angezeigt."
+    "Neu: ⚙ neben jedem Modell unter „KI & Modelle“ öffnet die Modellverwaltung – Art (Sprache, Bild, Sehen, Hören …), Architektur, Hersteller, Format, Quantisierung, Speicherbedarf und ob es auf die Grafikkarte passt (als Schätzung gekennzeichnet).",
+    "Eigene Einstellungen und Profile je Modell (z. B. Schnell, Ausgewogen, Maximale Qualität, Wenig VRAM, Fotorealistisch oder eigene). Jede Einstellung hat „Standard / Automatisch“ und ein ⓘ mit Wirkung auf Qualität, Tempo und Speicher. Was KoboldCpp nicht kann, ist gesperrt und sagt warum.",
+    "Die Werte wirken wirklich: Ladeeinstellungen (Kontext, GPU-Layer, KV-Cache, Flash Attention, VAE-Tiling, Offloading …) beim Start von KoboldCpp, Anfragewerte (Temperature, Top-P, Schritte, Sampler, CFG, Distilled Guidance …) bei jeder Anfrage. Startet KoboldCpp mit einem Profil nicht, startet die Zentrale es ohne – gespeichert bleibt alles.",
+    "Herstellerempfehlung aus der Model Card (Hugging Face oder eingefügter Text) lesen: deutsche und englische Begriffe, mehrdeutige Werte als ungeprüfter Vorschlag, unbekannte Sampler wie „Flux Realistic“ als fehlend gemeldet statt ersetzt.",
+    "„Konfiguration testen“ misst Ladezeit, Antwortzeit, Tokens/s bzw. Zeit je Bild und Speicher, erkennt Speicherfehler, stellt danach den vorherigen Start wieder her und macht Vorschläge – ohne etwas zu speichern. Profile lassen sich duplizieren, exportieren und importieren."
   ],
-  "installer": "ki-zentrale-install-1.9.0.sh"
+  "installer": "ki-zentrale-install-1.10.0.sh"
 }
