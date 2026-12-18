@@ -1,21 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.11.0",
-  "datei": "ki-zentrale-1.11.0.tar.gz",
-  "groesse": 316207,
-  "sha256": "642f6ca9a5d4cccd87fbc5e30952d32115ef182fdf65af09b1a4d2b6b2498732",
+  "version": "1.11.1",
+  "datei": "ki-zentrale-1.11.1.tar.gz",
+  "groesse": 319933,
+  "sha256": "f82a6cd213ebd5621efca33fbcc692596c9796c3fd3bac043067c84e823abd73",
   "schluessel": "werkraum-2026-1",
-  "signatur": "z3TidMNnx/6h6EnvU2f2oN/jgnztJRhRX/0SkvJkYXk9uN3u5Tw2j9wtuiTiwNwmRnjVQq1zlb/oyHJxTJNpAQ==",
+  "signatur": "kpusqmiANEN3fQki6CHW5vo33fCKWmYzIR97xblPuBz05tGU4tOUsOh6lrlJciu7r5WCu03jsm7m6LqGMH65BQ==",
   "datum": "2026-12-18",
   "notizen": [
-    "Anmelden mit Benutzer und Passwort: Benutzer „admin“, Passwort ist dein bisheriger Admin-Schlüssel. Der alte Weg nur mit Schlüssel geht weiter.",
-    "Meldungen: einzeln löschen (✕), mehrere auswählen oder alle passenden löschen. Filter nach Suchtext, Absender und KI-Modell (z. B. alle Meldungen zu Qwen3).",
-    "„Alle Modelle in der VM“ findet jetzt alles, was wirklich dort liegt (auch Whisper-.bin, LoRA, .pth/.ckpt/ONNX), und zeigt die Liste auch, wenn der KI-PC schläft. Filter nach Sprache/Bild/Helfer, Tag und Suchtext. ✎ je Modell: Tags, Zuordnung („Zusatz für …“ oder eigenständig) und eine private Bemerkung nur für dich.",
-    "Oben steht immer, welches Modell gerade geladen ist – im Bildmodus das Bildmodell. Wählst du in VW ein Bildmodell, sieht die Zentrale das sofort.",
-    "Wach halten: Die Dauer wählst du jedes Mal selbst (15 Min bis 24 Std oder bis zu einer Uhrzeit).",
-    "Downloads: „Meine geladenen Modelle“ zeigt alles, was du selbst geholt hast – mit „Komplett löschen“ (Datei weg, Platz frei).",
-    "🩺 Selbsttest: prüft Schritt für Schritt KI-PC, VM, Gastagent, KoboldCpp, Sprach-KI, Bilddateien, Speicher und letzte Fehler – auf Wunsch mit Probebild – und sagt, wo das Problem wahrscheinlich liegt.",
-    "🌐 Übersetzer: Rechtschreibung (Deutsch/Englisch) korrigieren, Text übersetzen, und für Modelle, die Englisch besser können, eine Englisch-Brücke (Frage → Englisch, Antwort → Deutsch) oder „KI antwortet immer auf Deutsch“. Gilt für Werkraum (über die Zentrale) und VW."
+    "🌐 Übersetzer überall: An jedem Textfeld erscheint 🌐 mit „Rechtschreibung“, „→ Englisch“ und „→ Deutsch“ (mit Rückgängig). Markierten Text auf der Seite übersetzt „🌐 Übersetzen“. Dasselbe gibt es jetzt auch in VW und Werkraum."
   ],
-  "installer": "ki-zentrale-install-1.11.0.sh"
+  "installer": "ki-zentrale-install-1.11.1.sh"
 }
