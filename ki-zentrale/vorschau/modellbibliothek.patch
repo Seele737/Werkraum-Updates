@@ -1,0 +1,670 @@
+diff --git a/VERSION b/VERSION
+index f8f4f03..53a6b35 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-1.12.1
++1.12.1-preview
+diff --git a/VORSCHAU.md b/VORSCHAU.md
+new file mode 100644
+index 0000000..b7f650c
+--- /dev/null
++++ b/VORSCHAU.md
+@@ -0,0 +1,25 @@
++# KI-Zentrale 1.12.1-preview
++
++Separate, unsignierte Testfassung auf Basis des veröffentlichten Pakets 1.12.1. Der reguläre Updatekanal bleibt unverändert. Keine privaten Konfigurationsdateien enthalten.
++
++## Lokal mit Beispieldaten testen
++
++In einem eigenen entpackten Testordner unter Linux mit Python 3 starten. Die Demo arbeitet mit Beispieldaten. Bitte nur in einer abgeschotteten Testumgebung betreiben, da der Server standardmäßig auf allen Schnittstellen lauscht.
++
++```bash
++KIZ_CONFIG="$PWD/demo-config.json" python3 ki_zentrale.py serve --demo --port 18765 --data "$PWD/demo-daten"
++```
++
++Im Browser http://127.0.0.1:18765 öffnen. Die Demozugangsdaten stehen beim Start im Terminal. Mit Strg+C beenden.
++
++## Bedienung
++
++- Downloads → Hugging Face → Dateien zeigt pro Variante eine grobe Speichereinschätzung. Bei fehlenden Messwerten stehen 12 GiB VRAM, 22 GiB RAM und 8 vCPU als Ersatzwerte bereit. Grau markiert offene Fragen. Die Ampel ist kein Benchmark.
++- KI & Modelle → Modellbibliothek → Verbinden am Zusatz → Hauptmodell wählen → Beim Bildstart mitladen → Speichern. Ohne Haken bleibt die Zuordnung eine Gruppierung. Automatisch setzt die manuelle Wahl zurück.
++- Die explizite Verbindung ersetzt beim nächsten Bildstart die gleichartige Profilvorgabe. Pro Rolle ist eine Datei möglich. Die bisherigen Profile bleiben erhalten. Die Erkennung nutzt Dateikopf und Dateiname. Familienkompatibilität vor dem Laden prüfen.
++- Qwen Image Edit nutzt Textencoder, Sehteil für Fotos, VAE und optional LoRA. FLUX kann T5-XXL, CLIP-L, VAE und LoRA zugeordnet bekommen. SDXL und SD 1.5 unterstützen hier VAE und LoRA. Nur das von der vorhandenen Bild-KI erkannte Qwen-Hauptmodell unterstützt die Fotobearbeitung. Andere Kombinationen lassen sich gruppieren.
++- Fehlende explizite Verbindungen lassen sich aus der Bibliothek lösen. Nach Änderungen an den Dateien neu durchsuchen.
++
++## Stand der Prüfung
++
++Demo-API, Ampel und Startparameter mit Testdateien geprüft. Kein realer GPU-Lauf und keine visuelle Browserabnahme. Vor der regulären Freigabe am Zielsystem prüfen und über den bestehenden Signierprozess veröffentlichen.
+diff --git a/bildki.py b/bildki.py
+index 028a252..34bf667 100644
+--- a/bildki.py
++++ b/bildki.py
+@@ -532,6 +532,8 @@ class Bildki:
+                     raise BildFehler("%s lässt sich nicht laden: %s" % (anzeigename(modell), pr.get("grund") or ""), 409)
+             elif not self.files.get("bereit"):
+                 raise BildFehler("Auf der VM ist keine Bild-KI eingerichtet (Ordner %s)." % (self.files.get("ordner") or modellwahl.HELPER_PATH), 409)
++            elif any(j.get("art") == "bearbeiten" for j in batch) and not self.files.get("dateien", {}).get("sehen"):
++                raise BildFehler("Zum Bearbeiten fehlt das Qwen-Sehteil (mmproj). Unter KI-Modelle verbinden.", 409)
+         # 1) Solange das Sprachmodell geladen ist: Beschreibungen schreiben lassen
+         for j in batch:
+             if j["zustand"] != "wartet":
+diff --git a/downloads.py b/downloads.py
+index 378163c..e20594e 100644
+--- a/downloads.py
++++ b/downloads.py
+@@ -475,6 +475,8 @@ def ziel_vorschlag(pfad, repo="", tags=()):
+             return "helfer"
+         if "mmproj" in n:
+             return "bild" if bild_repo else "helfer"
++        if re.search(r"t5[-_]?xxl|clip[-_]l|flux|lora", n):
++            return "bild"
+         if "image" in n or bild_repo:
+             return "bild"
+         return "sprache"
+diff --git a/ki_zentrale.py b/ki_zentrale.py
+index 54e8f14..99cab47 100755
+--- a/ki_zentrale.py
++++ b/ki_zentrale.py
+@@ -1534,7 +1534,10 @@ def make_handler(app):
+             s["zentrale"] = self_info(app.store)
+             s["vmid"] = app.cfg["vmid"]
+             if isinstance(s.get("models"), dict):
+-                s["models"]["list"] = modelltags.uebersicht(s["models"].get("list"), app.cfg.get("model_tags"), app.cfg.get("model_parent"))
++                pfade = {m["path"] for m in s["models"].get("list") or []}
++                s["models"]["fehlende_links"] = [{"name":posixpath.basename(p), "ziel":ziel}
++                    for ziel, teile in (app.cfg.get("bild_links") or {}).items() for p in teile.values() if p not in pfade]
++                s["models"]["list"] = modelltags.uebersicht(s["models"].get("list"), app.cfg.get("model_tags"), app.cfg.get("model_parent"), app.cfg.get("bild_links"))
+             en = app.col.energie
+             if en:
+                 st = en.status()
+@@ -1624,7 +1627,7 @@ def make_handler(app):
+         @route("GET", "/api/v1/models", "read", "Gefundene Modelle in der VM (GGUF, safetensors) mit Tags; zusatz_fuer nennt das Hauptmodell eines Zusatzes.")
+         def r_models(self):
+             m = dict(app.col.get("models") or {})
+-            m["list"] = modelltags.uebersicht(m.get("list"), app.cfg.get("model_tags"), app.cfg.get("model_parent"))
++            m["list"] = modelltags.uebersicht(m.get("list"), app.cfg.get("model_tags"), app.cfg.get("model_parent"), app.cfg.get("bild_links"))
+             m["bekannte_tags"] = modelltags.BEKANNT
+             if "admin" in (self.who or {}).get("scopes", []):  # private Bemerkungen nur für den Admin
+                 notizen = app.notizen.alle()
+@@ -1643,6 +1646,11 @@ def make_handler(app):
+             app.col.poll_models()
+             return {"ok": True, "anzahl": len((app.col.get("models") or {}).get("list") or [])}
+ 
++        @route("GET", "/api/v1/models/bildrolle", "control", "Zubehör einer bekannten Datei anhand des Dateikopfs prüfen.")
++        def r_bildrolle(self):
++            fund = [m for m in app.mv._dateien() if m["name"] == self.query.get("name")]
++            return {"rolle": app.mv.bildrolle(fund[0]) if len(fund) == 1 else None}
++
+         @route("POST", "/api/v1/models/zuordnung", "control", "Modell zuordnen: {name, gehoert_zu: \"Hauptmodell.gguf\" | \"\" (eigenständig) | null (wieder automatisch)}.")
+         def r_models_parent(self):
+             b = self.body_json()
+@@ -1650,7 +1658,34 @@ def make_handler(app):
+             if not name:
+                 raise ApiError("Modellname fehlt.", 400)
+             ziel = b.get("gehoert_zu")
+-            zu = app.cfg.data.setdefault("model_parent", {})
++            if ziel is not None and (not isinstance(ziel, str) or len(ziel) > 200 or ziel != posixpath.basename(ziel.strip())):
++                raise ApiError("Ungültiges Hauptmodell.", 400)
++            zu = dict(app.cfg.get("model_parent") or {})
++            links = {k:dict(v) for k,v in (app.cfg.get("bild_links") or {}).items()}
++            alt = zu.get(name)
++            for k, pfad in list(links.get(alt, {}).items()):
++                if posixpath.basename(pfad) == name:
++                    del links[alt][k]
++            if b.get("mitladen") and (not ziel or len(name) != len(str(b.get("name")))):
++                raise ApiError("Hauptmodell oder Dateiname ungültig.", 400)
++            if b.get("mitladen"):
++                st = app.bk.status()
++                dateien = app.mv._dateien()
++                fund = [m for m in dateien if m["name"] == name]
++                if len(fund) != 1 or sum(m["name"] == ziel for m in dateien) != 1:
++                    raise ApiError("Datei fehlt oder Dateiname ist doppelt. Bitte neu durchsuchen.", 400)
++                pfad = fund[0]["path"]
++                rolle = app.mv.bildrolle(fund[0])
++                if not re.fullmatch(r"/[A-Za-z0-9_./:=+,@-]+", pfad) or posixpath.basename(pfad) != name:
++                    raise ApiError("Der Dateipfad ist für KoboldCpp ungeeignet.", 400)
++                art = "qwen" if ziel and ziel == st["dateien"].get("bild") else next((m.get("art") for m in st["modelle"] if ziel and m.get("datei")==ziel), None)
++                erlaubt = {"qwen":("text","sehen","vae","schnell"), "flux":("clip","t5","vae","schnell"),
++                           "sdxl":("vae","schnell"), "sd15":("vae","schnell")}
++                if rolle not in erlaubt.get(art, ()) or any(a in name.lower() and a != art for a in erlaubt):
++                    raise ApiError("Dieser Zusatz passt nicht zum erkannten Bildmodell. Prüfe Modellfamilie und Dateiname.", 400)
++                if rolle in links.get(ziel, {}):
++                    raise ApiError("Diese Rolle ist belegt. Zuerst die bisherige Verbindung lösen.", 409)
++                links.setdefault(ziel,{})[rolle] = pfad
+             if ziel is None:
+                 zu.pop(name, None)
+                 was = "automatisch"
+@@ -1658,12 +1693,24 @@ def make_handler(app):
+                 ziel = posixpath.basename(str(ziel).strip())[:200]
+                 if ziel == name:
+                     raise ApiError("Ein Modell kann nicht zu sich selbst gehören.", 400)
+-                if ziel and zu.get(ziel) == name:
+-                    raise ApiError("%s gehört schon zu %s – das wäre ein Kreis." % (ziel, name), 400)
++                gesehen = {name}
++                knoten = ziel
++                while knoten:
++                    if knoten in gesehen:
++                        raise ApiError("Kreis in der Modellzuordnung.", 400)
++                    gesehen.add(knoten)
++                    knoten = zu.get(knoten)
+                 zu[name] = ziel
+                 was = ("Zusatz für " + ziel) if ziel else "eigenständig"
+             if len(zu) > 500:
+                 raise ApiError("Zu viele Zuordnungen.", 400)
++            app.cfg.data.update(model_parent=zu, bild_links={k:v for k,v in links.items() if v})
++            if app.bk.modus == "text" and app.bk.files:
++                app.bk.files = app.bk._dateien()
++            for key in (alt, ziel):
++                app.bk.kaputt.pop(key, None)
++                if key and key.lower().endswith(".gguf"):
++                    app.bk.kaputt.pop(bildki.QWEN, None)
+             if not app.be.demo:
+                 app.cfg.save()
+             app.store.add_event("action", self.who_name(), "Zuordnung für %s: %s" % (name, was))
+diff --git a/modelltags.py b/modelltags.py
+index 6fbe0e7..a290762 100644
+--- a/modelltags.py
++++ b/modelltags.py
+@@ -153,7 +153,19 @@ def bereich(pfad, tags=()):
+     return "sonst"
+ 
+ 
+-def uebersicht(models, custom, zuordnung=None):
++def bildrolle(name):
++    n = name.lower()
++    if not n.endswith((".gguf", ".safetensors")):
++        return None
++    if "mmproj" in n: return "sehen"
++    if "lora" in n or "lightning" in n: return "schnell"
++    if "vae" in n or n.startswith(("ae.", "ae_", "ae-")): return "vae"
++    if "t5" in n and "xxl" in n: return "t5"
++    if "clip_l" in n or "clip-l" in n: return "clip"
++    if "qwen" in n and "vl" in n and "image" not in n: return "text"
++    return None
++
++def uebersicht(models, custom, zuordnung=None, links=None):
+     """Für die Modellübersicht: Tags, „zusatz_fuer“ (Name des Hauptmodells) und Reihenfolge Hauptmodell → seine Zusätze.
+ 
+     zuordnung (Einstellung model_parent): {Dateiname: Name des Hauptmodells} setzt die Zuordnung von Hand;
+@@ -163,6 +175,8 @@ def uebersicht(models, custom, zuordnung=None):
+     for m in alle:
+         m["bereich"] = bereich(m.get("path"), m.get("tags"))
+         m["zuordnung_eigen"] = m.get("name") in zuordnung
++        m["bildrolle"] = bildrolle(m["name"])
++        m["verbunden"] = next((k for k,v in (links or {}).get(zuordnung.get(m["name"]), {}).items() if v == m["path"]), None)
+ 
+     def zusatz(m):
+         z = zuordnung.get(m.get("name"))
+@@ -178,10 +192,11 @@ def uebersicht(models, custom, zuordnung=None):
+             m["zusatz_fuer"] = None
+             continue
+         h = namen.get(zuordnung.get(m.get("name"))) if zuordnung.get(m.get("name")) else None
+-        if h is None or h is m:
++        if (h is None or h is m) and not zuordnung.get(m.get("name")):
+             h = _hauptmodell(m, haupt)
+         if h is not None:
+             m["zusatz_fuer"] = h["name"]
++            m["bereich"] = h["bereich"]
+             unter.setdefault(id(h), []).append(m)
+         else:
+             m["zusatz_fuer"] = zuordnung.get(m.get("name")) or ("Bild-KI" if im_bildordner(m.get("path")) else "ein Sprachmodell")
+diff --git a/modellverwaltung.py b/modellverwaltung.py
+index 6af06d9..f62e778 100644
+--- a/modellverwaltung.py
++++ b/modellverwaltung.py
+@@ -154,6 +154,29 @@ class Modellverwaltung:
+     def _dateien(self):
+         return list((self.col.get("models") or {}).get("list") or [])
+ 
++    def bildrolle(self, m):
++        import modelltags
++        name = m["name"]
++        rolle = modelltags.bildrolle(name)
++        if not name.lower().endswith((".gguf", ".safetensors")):
++            return None
++        info = self.datei_info(m["path"], m["size"]) or {}
++        if info.get("fehler") or info.get("format") == "unbekannt":
++            return None
++        k = mp.klassifizieren(name, m["path"], info)
++        if not k["sicher"]:
++            return rolle
++        typ = k["typ"]
++        if typ == "llm":
++            if rolle == "text" and "qwen" in str(k["arch"]): return rolle
++            if rolle == "t5" and "t5" in str(k["arch"]): return rolle
++            return None
++        if typ == "textencoder":
++            return rolle if rolle in ("clip", "t5", "text") else None
++        if typ == "vision" and rolle == "clip":
++            return "clip"
++        return {"vision":"sehen", "vae":"vae", "lora":"schnell"}.get(typ)
++
+     def _tags(self):
+         try:
+             return {m["path"]: m for m in modelltags.uebersicht(self._dateien(), self.store).get("list", [])}
+@@ -376,7 +399,11 @@ class Modellverwaltung:
+                                 "text": "Wird unter „Helfer neben der KI“ geschaltet."})
+         elif typ in mp.BILDTYPEN:
+             bf = ((self.bk.files or {}) if self.bk else {}) or {}
+-            if arch == "sdxl" or "/sdxl/" in m["path"].lower():
++            pr = (bf.get("sdxl_pruefung") or {}).get(m["name"], {})
++            if arch == "flux" or pr.get("art") == "flux":
++                out.append({"name": " · ".join((pr.get("zubehoer") or {}).values()) or "–", "art": "T5-XXL, CLIP-L und VAE",
++                            "vorhanden": bool(pr.get("laedt")), "zaehlt": False, "text": pr.get("grund") or "Siehe Bild-KI für die Ladeprüfung."})
++            elif arch == "sdxl" or "/sdxl/" in m["path"].lower():
+                 out.append({"name": "eingebaut", "art": "Textencoder und VAE", "vorhanden": True, "zaehlt": False, "text": "Steckt im SDXL-Checkpoint."})
+             elif arch == "qwen_image" or "qwen" in m["name"].lower():
+                 datei = bf.get("dateien") or {}
+@@ -385,9 +412,11 @@ class Modellverwaltung:
+                     n = datei.get(key)
+                     out.append({"name": n or "–", "art": art, "vorhanden": bool(n), "groesse": (namen.get(n) or {}).get("size"), "zaehlt": key in ("text", "vae"),
+                                 "text": "" if n else ("Fehlt – ohne geht es nicht." if key in ("text", "vae") else "Optional.")})
+-            elif arch == "flux":
+-                out.append({"name": "–", "art": "Textencoder (T5-XXL + CLIP-L) und VAE (ae)", "vorhanden": False, "zaehlt": False,
+-                            "text": "FLUX braucht diese Dateien; die Zentrale lädt FLUX noch nicht selbst in den Bildmodus."})
++            for rolle, path in (self.cfg.get("bild_links") or {}).get(m["name"], {}).items():
++                found = next((d for d in dateien if d["path"] == path), None)
++                if not any(z["name"] == path.rsplit("/", 1)[-1] for z in out):
++                    out.append({"name": path.rsplit("/", 1)[-1], "art": "Verknüpft · " + rolle, "vorhanden": bool(found),
++                                "groesse": (found or {}).get("size"), "zaehlt": True, "text": "Beim nächsten Bildstart."})
+         return out
+ 
+     # ------------------------------------------------------------------ Schreiben (Profile, Herstellerempfehlung, global)
+diff --git a/modellwahl.py b/modellwahl.py
+index 132fc5d..0d6ca70 100644
+--- a/modellwahl.py
++++ b/modellwahl.py
+@@ -103,7 +103,7 @@ def profil_lesen():
+     for x in args:
+         if not isinstance(x, str) or len(x) > 4000 or "\n" in x or "\x00" in x: fail("Unzulässiger Wert im Profil.")
+         if x.startswith("-") and not re.match(r"^-\d", x) and (not PROFIL_FLAG.match(x) or x in VERBOTEN): fail("Unzulässige Option im Profil: %s" % x)
+-    return {"args": args, "ersetzt": ersetzt}
++    return {"args": args, "ersetzt": ersetzt, "links": d.get("links", {})}
+ 
+ def ist_wert(t):
+     return not t.startswith("-") or bool(re.match(r"^-\d", t))
+@@ -432,12 +432,13 @@ def flux_zubehoer(ordner):
+             elif low.endswith(".safetensors") and (low.startswith("ae.") or low.startswith("ae-") or ("flux" in low and ("vae" in low or low.startswith("ae")))): z.setdefault("vae", p)
+     return z
+ 
+-def sd_pruefen(n, p, ordner):
++def sd_pruefen(n, p, ordner, links=None):
+     """Kann KoboldCpp dieses Bildmodell so laden? {art, laedt, grund}"""
+     a = dict(sd_art_gemerkt(p))
+     if a.get("grund"): return dict(a, laedt=False)
+     if a["art"] == "flux":
+         z = flux_zubehoer(ordner)
++        z.update(links or {})
+         fehlt = [x for x, k in (("T5-XXL-Text-Teil (z. B. t5xxl_fp8_e4m3fn.safetensors)", "t5"), ("CLIP-L (clip_l.safetensors)", "clip"), ("Flux-VAE (ae.safetensors)", "vae")) if k not in z]
+         if fehlt: return dict(a, laedt=False, grund="Flux-Modell ohne eingebauten Text-Teil und VAE. Es fehlen: %s – in den Ordner sdxl/ legen." % ", ".join(fehlt))
+         return dict(a, laedt=True, zubehoer={k: os.path.basename(v) for k, v in z.items()})
+@@ -469,22 +470,36 @@ def bild_dateien(ordner):
+         if low.endswith(".safetensors") and "lightning" in low: f.setdefault("schnell", p)  # Lightning-LoRA: 4–8 statt 20 Schritte
+         elif low.endswith(".safetensors") and "vae" in low: f.setdefault("vae", p)
+         elif low.endswith(".gguf") and "mmproj" in low: f.setdefault("sehen", p)
+-        elif low.endswith(".gguf") and "image" in low: f.setdefault("bild", p)
++        elif low.endswith(".gguf") and "image" in low and not any(k in low for k in ("lora","lightning","vae","flux","t5xxl")): f.setdefault("bild", p)
+         elif low.endswith(".gguf") and ("vl" in low or "qwen2.5" in low): f.setdefault("text", p)
+     return f
+ 
++def verknuepft(links, name):
++    teile = links.get(name, {})
++    for rolle, pfad in teile.items():
++        if not SAFE.fullmatch(pfad) or not os.path.realpath(pfad).startswith(WURZELN) or not os.path.isabs(pfad) or not os.path.isfile(pfad):
++            return {}, "Verknüpfung fehlt: %s (%s). Unter KI-Modelle neu verbinden." % (rolle, os.path.basename(pfad))
++    return teile, None
++
+ def bild(cmd, ordner, sdxl=None, profil=None):
+     c = load()
+     if not c: fail("Modellwahl ist noch nicht eingerichtet.")
+     ordner = os.path.realpath(ordner or BILD_ORDNER)
+     f = bild_dateien(ordner)
+     x = sdxl_dateien(ordner)
++    links = (profil or {}).get("links") or {}
++    q, problem = verknuepft(links, os.path.basename(f.get("bild", "")))
++    f.update(q)
++    def pruefen(n):
++        teile, fehler = verknuepft(links, n)
++        pr = sd_pruefen(n, x[n], ordner, teile)
++        return dict(pr, laedt=False, grund=fehler) if fehler else pr
+     d = bild_dropin(c)
+     if cmd == "status":
+         active = subprocess.run(["systemctl", "is-active", c["dienst"]], capture_output=True, text=True).stdout.strip()
+         out({"ok": True, "ordner": ordner, "dateien": {k: os.path.basename(v) for k, v in f.items()},
+-             "bereit": all(k in f for k in ("bild", "text", "vae")), "an": os.path.exists(d), "aktiv": active,
+-             "sdxl": sorted(x), "sdxl_pruefung": {n: sd_pruefen(n, p, ordner) for n, p in x.items()},
++             "fehler": problem, "bereit": not problem and all(k in f for k in ("bild", "text", "vae")), "an": os.path.exists(d), "aktiv": active,
++             "sdxl": sorted(x), "sdxl_pruefung": {n: pruefen(n) for n, p in x.items()},
+              "bild_modell": c.get("bild_modell") if os.path.exists(d) else None})
+     if cmd == "an":
+         a = c["argv"]
+@@ -495,15 +510,17 @@ def bild(cmd, ordner, sdxl=None, profil=None):
+         if sdxl:
+             # Ein SDXL-Checkpoint bringt Text-Teil und VAE selbst mit; kein Qwen-Zubehör, keine Lightning-LoRA
+             if sdxl not in x: fail("SDXL-Modell %s liegt nicht in %s." % (sdxl, os.path.join(ordner, SDXL_ORDNER)))
+-            pr = sd_pruefen(sdxl, x[sdxl], ordner)
++            pr = pruefen(sdxl)
+             if not pr.get("laedt"): fail("%s lässt sich nicht laden: %s" % (sdxl, pr.get("grund") or "unbekannte Art"))
+             argv += ["--sdmodel", x[sdxl]]
+             if pr["art"] == "flux":  # Flux: Text-Teile und VAE liegen als eigene Dateien daneben; groß – Teile in den Arbeitsspeicher
+                 z = flux_zubehoer(ordner)
++                z.update(links.get(sdxl, {}))
+                 argv += ["--sdt5xxl", z["t5"], "--sdclip1", z["clip"], "--sdvae", z["vae"], "--sdoffloadcpu"]
+             argv += ["--sdtiledvae", "768", "--sdconvdirect", "off", "--quiet"]
+             c["bild_modell"] = sdxl
+         else:
++            if problem: fail(problem)
+             if not all(k in f for k in ("bild", "text", "vae")):
+                 fail("Im Ordner %s fehlen Bildmodell, Textteil oder VAE." % ordner)
+             argv += ["--sdmodel", f["bild"], "--sdclip1", f["text"]] + (["--sdclip2", f["sehen"]] if "sehen" in f else [])
+@@ -511,7 +528,21 @@ def bild(cmd, ordner, sdxl=None, profil=None):
+             if "schnell" in f: argv += ["--sdlora", f["schnell"]]
+             c.pop("bild_modell", None)
+         argv = mit_profil(argv, profil)  # Profil des Bildmodells: ersetzt die Vorgaben oben (z. B. --sdtiledvae) oder ergänzt sie
+-        c["bild_args"] = profil if profil and (profil.get("args") or profil.get("ersetzt")) else None
++        # Explizite Verbindung hat Vorrang vor zufälligen Ordnerfunden und Profilvorgaben.
++        teile = links.get(sdxl, {}) if sdxl else q
++        flags = {"vae":"--sdvae", "text":"--sdclip1", "clip":"--sdclip1", "sehen":"--sdclip2", "t5":"--sdt5xxl", "schnell":"--sdlora"}
++        for rolle, pfad in teile.items():
++            flag = flags[rolle]
++            weg = [flag]
++            if flag == "--sdclip1": weg.append("--sdclipl")
++            if flag == "--sdlora":
++                weg.extend(["--sdloramult", "--sdquant"])
++                if "--sdloramult" in argv:
++                    staerke = argv[argv.index("--sdloramult")+1]
++                    argv = mit_profil(argv, {"ersetzt":weg, "args":[flag,pfad,"--sdloramult",staerke]})
++                    continue
++            argv = mit_profil(argv, {"ersetzt":weg, "args":[flag,pfad]})
++        c["bild_args"] = {k:profil.get(k) for k in ("args", "ersetzt")} if profil and (profil.get("args") or profil.get("ersetzt")) else None
+         bplan, bfiles, _ = helfer_plan(c, "bild")
+         argv += helfer_argv(bplan, bfiles)
+         c["helfer_bild_aktiv"] = _kurz(bplan)
+@@ -712,6 +743,7 @@ if __name__ == "__main__":
+     elif a[0] == "einrichten" and len(a) == 2: einrichten(a[1])
+     elif a[0] == "laden" and len(a) == 2: laden(a[1])
+     elif a[0] == "laden" and len(a) == 3 and a[2] == "--profil": laden(a[1], profil_lesen())
++    elif a[0] == "bild" and len(a) == 4 and a[1] == "status" and a[-1] == "--profil": bild("status", a[2], profil=profil_lesen())
+     elif a[0] == "bild" and len(a) in (4, 5) and a[1] == "an" and a[-1] == "--profil": bild("an", a[2], a[3] if len(a) == 5 else None, profil_lesen())
+     elif a[0] == "info" and len(a) == 2: info(a[1])
+     elif a[0] == "faehig": faehig()
+@@ -757,6 +789,12 @@ class Modellwahl:
+                 if not self.helfer_frisch:
+                     self._install_helper()
+                     self.helfer_frisch = True
++        if args[:2] in (["bild","status"], ["bild","an"]) and self.cfg.get("bild_links"):
++            daten = json.loads(eingabe or "{}")
++            daten["links"] = self.cfg.get("bild_links")
++            eingabe = json.dumps(daten)
++            if args[-1] != "--profil":
++                args = args + ["--profil"]
+         script = 'test -x %s || { echo \'{"ok": true, "eingerichtet": false, "fehlt": true}\'; exit 0; }; exec %s "$@"' % (HELPER_PATH, HELPER_PATH)
+         r = self.be.exec(["sh", "-c", script, "ki-modell"] + args, timeout=timeout, eingabe=eingabe)
+         txt = (r.get("out") or "").strip().splitlines()
+diff --git a/web/app.js b/web/app.js
+index 380037c..4dc512a 100644
+--- a/web/app.js
++++ b/web/app.js
+@@ -943,7 +943,74 @@ async function mlNotizen(frisch = false) {
+     ML.notizenZeit = Date.now();
+   } catch { /* ohne Bemerkungen weiter */ }
+ }
++const rollenText = {sehen:'Sehteil', text:'Qwen-Textencoder', vae:'VAE', schnell:'LoRA', t5:'T5-XXL', clip:'CLIP-L'};
++function speicher() {
++  const s = S.status || {}, gb = 2 ** 30;
++  const gpu = s.gpu?.list?.[0]?.mem_total, ram = s.vm?.mem_total || s.agent?.mem_total;
++  return {gpu:gpu ? gpu/gb : 12, ram:ram ? ram/gb : 22, cpu:s.vm?.cpus || 8,
++    basis:gpu && ram && s.vm?.cpus ? 'VM' : 'mit Ersatzwerten'};
++}
++function ampel(n, size, ziel, hinweis, zusatz) {
++  const {gpu,ram} = speicher();
++  const bild = ['bild','sdxl'].includes(ziel) || /flux|sdxl|qwen.image/i.test(n);
++  const gross = size / (2 ** 30);
++  const reserve = bild ? (/flux|qwen.image/i.test(n) ? 6 : 3) : 2;
++  const rest = gross + reserve - gpu;
++  if (hinweis) return ['grau','Paket prüfen'];
++  if (zusatz || /mmproj|lora|lightning|vae|^ae[._-]|clip[-_]l|t5[-_]?xxl/i.test(n) || (bild && /qwen.*vl/i.test(n)))
++    return ['grau','Zusatz prüfen'];
++  if (!size || !['sprache','bild','sdxl'].includes(ziel)) return ['grau','Bedarf offen'];
++  if (rest > Math.max(0,ram-4)) return ['rot','Vermutlich zu groß'];
++  if (/flux.*gguf|gguf.*flux|image.*gguf|gguf.*image/i.test(n) && !/qwen.*image/i.test(n)) return ['grau','Bildformat prüfen'];
++  if ((bild && /\.gguf(?: |$)/i.test(n) && !/qwen.*image/i.test(n)) || /fp4|nf4|fp8/i.test(n) || (!bild && /safetensors(?: |$)/i.test(n))) return ['grau','KoboldCpp prüfen'];
++  if (rest > 0) return ['gelb','RAM nötig · langsamer'];
++  return ['gruen','Passt voraussichtlich'];
++}
++function lampe(...werte) {
++  const [farbe, text] = ampel(...werte);
++  return `<span class="fit ${farbe}">● ${text}</span>`;
++}
++function ratgeber() {
++  const h = speicher();
++  return `<b>${h.gpu.toFixed(1)} GB VRAM · ${h.ram.toFixed(0)} GB RAM · ${h.cpu} vCPU</b> <span class="muted">(${h.basis})</span>
++    <p>Schätzung für ein einzelnes Modell nach dem Wechsel. Grün bedeutet genug Speicher mit Reserve, Gelb braucht Auslagerung, Rot dürfte zu groß sein. Grau bedeutet ungeklärt.</p>
++    <table class="table"><tr><th>Beispiele</th><th>Datei ca.</th><th>Speicher</th></tr>
++    ${[['8B Q5',6],['14B Q4',9],['32B Q4',20],['70B Q4',42],['SDXL FP16',7],['FLUX.1 Q5',9],['FLUX.1 FP8',12]].map(([n,g])=>`<tr><td>${n}</td><td>${g} GB</td><td>${lampe(n,g*1e9,/B Q/.test(n)?'sprache':'sdxl')}</td></tr>`).join('')}</table>
++    <p>Q4 spart Speicher, Q5 nutzt etwas mehr. V4 ist meist eine Version. Die Ampel rechnet mit 2 GiB Reserve für Chat, 3 für Bilder, 6 für FLUX und Qwen Image sowie 4 für das System. Kontext, Auflösung und Zusatzdateien können mehr brauchen. GGUF und Safetensors beschreiben das Dateiformat. Prüfe Modellfamilie und Unterstützung vor dem Download.</p>`;
++}
++function downloadAmpeln() {
++  const r = S.dlRepo;
++  if (!r) return;
++  const info = $('#dlRat');
++  if (info) info.innerHTML = ratgeber();
++  r.dateien.forEach((d,i)=>{
++    const el = $('#fit'+i);
++    if (!el) return;
++    const teile = d.gruppe ? r.dateien.filter(x=>x.gruppe===d.gruppe) : [d];
++    const sum = teile.length===d.teile && teile.every(x=>x.groesse>0) ? teile.reduce((a,x)=>a+x.groesse,0) : 0;
++    const ziel = $(`[data-dl-ziel="${i}"]`).value;
++    el.innerHTML = lampe(d.name+' '+r.repo,sum,ziel,d.hinweis) + (teile.length>1 ? ' · gesamt '+(sum?bytes(sum):'unbekannt') : '');
++  });
++}
++
++$('.klinks').onclick = e=>{
++  const link=e.target.closest('a');
++  if (link) { e.preventDefault(); $(link.hash)?.scrollIntoView(); }
++};
++$('#mlFehlt').onclick = async e=>{
++  const name = e.target.dataset.loesen;
++  if (!name || !await confirmBox('Verbindung lösen?', name+' wird wieder automatisch zugeordnet.', 'Lösen')) return;
++  try {
++    await api('/api/v1/models/zuordnung',{body:{name,gehoert_zu:null}});
++    await loadBild(true);
++    await refresh();
++  } catch (err) { toast(err.message,'err'); }
++};
++$('#mlAnsicht').onchange = renderModelle;
+ function renderModelle() {
++  $('#mlRat').innerHTML = ratgeber();
++  const ansicht = $('#mlAnsicht').value;
++  const zeigeZusatz = ML.zusatz || ['link','offen'].includes(ansicht);
+   const s = S.status || {};
+   const alle = s.models?.list || [];
+   const info = s.models?.updated ? `${s.models.gemerkt ? 'letzter Stand ' : 'gesucht '}${when(s.models.updated)}` : 'Suche läuft alle 10 Minuten';
+@@ -957,23 +1024,27 @@ function renderModelle() {
+     if (tags.includes(ML.tag)) tsel.value = ML.tag; else ML.tag = '';
+   }
+   const such = ML.suche.toLowerCase();
+-  const passt = (m) => (!ML.bereich || m.bereich === ML.bereich) && (!ML.tag || (m.tags || []).includes(ML.tag))
++  const passt = (m) => (!ansicht || (ansicht==='link' && m.verbunden) || (ansicht==='offen' && m.bildrolle && !m.verbunden) || (ansicht==='aktiv' && mlGeladen(m))) && (!ML.bereich || m.bereich === ML.bereich) && (!ML.tag || (m.tags || []).includes(ML.tag))
+     && (!such || [m.name, schoenerName(m.name).name, m.path, ...(m.tags || []), ML.notizen[m.name] || '', ML.herkunft[m.name] || '', m.zusatz_fuer || ''].join(' ').toLowerCase().includes(such));
+   // Hauptmodell bleibt sichtbar, wenn einer seiner Zusätze passt (sonst hinge der Zusatz in der Luft)
+   const sichtbar = new Set();
+-  alle.forEach((m) => { if (passt(m) && (ML.zusatz || !m.zusatz_fuer)) { sichtbar.add(m.name); if (m.zusatz_fuer) sichtbar.add(m.zusatz_fuer); } });
+-  const models = alle.filter((m) => sichtbar.has(m.name) && (ML.zusatz || !m.zusatz_fuer));
++  alle.forEach((m) => { if (passt(m) && (zeigeZusatz || !m.zusatz_fuer)) { sichtbar.add(m.name); if (m.zusatz_fuer) sichtbar.add(m.zusatz_fuer); } });
++  const models = alle.filter((m) => sichtbar.has(m.name) && (zeigeZusatz || !m.zusatz_fuer));
+   const anzahlZusatz = alle.filter((m) => m.zusatz_fuer).length;
+   const geladen = alle.filter(mlGeladen).map((m) => m.name);
+   const proBereich = Object.keys(ML_BEREICH).map((b) => [b, alle.filter((m) => m.bereich === b && !m.zusatz_fuer).length]).filter(([, n]) => n).map(([b, n]) => `${ML_BEREICH[b]} ${n}`).join(' · ');
+   $('#modelsHint').innerHTML = alle.length
+-    ? `${alle.length - anzahlZusatz} Modelle${anzahlZusatz ? `, dazu ${anzahlZusatz} Zusätze` : ''} (${esc(proBereich)})${models.length !== alle.length ? ` · ${models.length} gezeigt` : ''}.${geladen.length ? ` Geladen: <b>${esc(geladen.join(', '))}</b>.` : ''} 🧩 Ein Zusatz gehört zum Modell darüber und wird mit ihm geladen.`
++    ? `${alle.length - anzahlZusatz} Modelle${anzahlZusatz ? `, dazu ${anzahlZusatz} Zusätze` : ''} (${esc(proBereich)})${models.length !== alle.length ? ` · ${models.length} gezeigt` : ''}.${geladen.length ? ` Geladen: <b>${esc(geladen.join(', '))}</b>.` : ''} „Verbinden“ legt fest, was beim nächsten Bildstart mitlädt. Eine Gruppierung allein ändert den Start nicht.`
+     : '';
+   const ctl = canControl();
++  $('#mlFehlt').innerHTML = (s.models?.fehlende_links || []).map(x=>`<p class="tiny">⚠ ${esc(x.ziel)} · ${esc(x.name)} fehlt. ${ctl ? `<button class="btn small" data-loesen="${esc(x.name)}">Verbindung lösen</button>` : ''}</p>`).join('');
+   const zeile = (m) => {
+     const notiz = ML.notizen[m.name], her = ML.herkunft[m.name], sn = schoenerName(m.name), rolle = mlRolle(m), geladen = mlGeladen(m);
+     return `<tr class="${m.zusatz_fuer ? 'zusatz' : 'haupt'}${geladen ? ' ist-geladen' : ''}"><td class="mname">${m.zusatz_fuer ? `<span class="zusatz-fuer">🧩 Zusatz für ${esc(schoenerName(m.zusatz_fuer).name)}${m.zuordnung_eigen ? ' (von dir)' : ''}</span>` : ''}<div class="ml-kopf"><b class="ml-anzeige">${esc(sn.name)}</b>${sn.quant ? ` <span class="tag quant" title="Größe/Genauigkeit der Datei">${esc(sn.quant)}</span>` : ''} ${geladen ? '<span class="pill small ok">● geladen</span>' : ''}
+         <span class="ml-knoepfe"><button type="button" class="mv-open" data-mv="${esc(m.path)}" title="Einstellungen und Profile dieses Modells" aria-label="Einstellungen von ${esc(m.name)}">⚙</button>${ctl ? `<button type="button" class="mv-open" data-me="${esc(m.name)}" title="Tags, Zuordnung und Bemerkung" aria-label="${esc(m.name)} bearbeiten">✎</button>` : ''}<button type="button" class="mv-open" data-st-modell="${esc(m.name)}" title="Selbsttest für dieses Modell" aria-label="Selbsttest für ${esc(m.name)}">🩺</button></span></div>
++        <div class="fitrow">${lampe(m.name,m.size,m.bereich,'',m.bildrolle || m.zusatz_fuer)}
++        ${m.verbunden ? '<b>✓ Mitladen · '+esc(rollenText[m.verbunden])+'</b>' : ''}
++        ${ctl && (m.bildrolle || m.zusatz_fuer || /gguf|safetensors/i.test(m.name)) ? `<button class="btn small ghost" data-me="${esc(m.name)}">${m.verbunden?'Verbindung ändern':'Verbinden'}</button>` : ''}</div>
+         <div class="ml-datei tiny muted" title="${esc(m.path)}">📄 ${esc(m.name)} · ${bytes(m.size)} · ${esc(ordnerKurz(m.path))}</div>
+         ${her ? `<div class="ml-herkunft tiny" title="So hieß es beim Herunterladen">⇩ geladen von <b>${esc(her)}</b></div>` : ''}
+         ${rolle ? `<div class="ml-rolle tiny ${rolle.cls}">${esc(rolle.t)}</div>` : ''}
+@@ -1039,10 +1110,24 @@ function meBox(m) {
+     $('#meTagNew').value = '';
+     $('#meTagAuto').classList.toggle('hidden', !m.tags_eigen);
+     const haupt = alle.filter((x) => x.name !== m.name && !x.zusatz_fuer);
++    const bildZiel = x=>x.name===S.bild?.dateien?.bild || S.bild?.modelle?.some(b=>b.datei===x.name);
++    haupt.sort((a,b)=>Number(bildZiel(b))-Number(bildZiel(a)));
++    if (m.zuordnung_eigen && m.zusatz_fuer && !haupt.some(x=>x.name===m.zusatz_fuer)) haupt.push({name:m.zusatz_fuer});
+     const aktuell = m.zuordnung_eigen ? (m.zusatz_fuer && haupt.some((x) => x.name === m.zusatz_fuer) ? m.zusatz_fuer : '') : null;
+     $('#meParent').innerHTML = `<option value="__auto">Automatisch erkennen${!m.zuordnung_eigen ? ` (jetzt: ${m.zusatz_fuer ? 'Zusatz für ' + esc(m.zusatz_fuer) : 'eigenständig'})` : ''}</option><option value="">Eigenständiges Modell</option>`
+       + haupt.map((x) => `<option value="${esc(x.name)}">Zusatz für ${esc(x.name)}</option>`).join('');
+     $('#meParent').value = aktuell === null ? '__auto' : aktuell;
++    const laden = $('#meLaden');
++    function pruefe(start) {
++      const n = $('#meParent').value;
++      const art = n===S.bild?.dateien?.bild ? 'qwen' : S.bild?.modelle?.find(x=>x.datei===n)?.art;
++      const ok = ({qwen:['sehen','text','vae','schnell'],flux:['t5','clip','vae','schnell'],sdxl:['schnell','vae'],sd15:['schnell','vae']}[art]||[]).includes(m.bildrolle);
++      laden.disabled = !ok && !(start && m.verbunden);
++      laden.checked = !!(start && m.verbunden);
++      $('#meRat').textContent = ok ? rollenText[m.bildrolle]+' für '+art+' · Prüfe die Modellfamilie. Die Auswahl hat beim nächsten Laden Vorrang vor dem Profil. Ohne Haken nur gruppieren.' : 'Nur Gruppierung möglich. Fürs Mitladen muss die Bild-KI ein passendes Hauptmodell und Zubehör erkennen. Fotos bearbeiten geht hier mit Qwen Image Edit und Sehteil.';
++    }
++    $('#meParent').onchange = ()=>pruefe(false);
++    pruefe(true);
+     $('#meNoteSec').classList.toggle('hidden', !isAdmin());
+     $('#meNote').value = ML.notizen[m.name] || '';
+     $('#meModal').classList.remove('hidden');
+@@ -1056,7 +1141,7 @@ function meBox(m) {
+       const vorher = [...(m.tags || [])].sort().join('|'), jetzt = tags.filter((t) => sel.has(t));
+       done({
+         tags: auto ? null : jetzt, tagsGeaendert: auto || vorher !== [...jetzt].sort().join('|'),
+-        parent: $('#meParent').value === '__auto' ? null : $('#meParent').value, parentGeaendert: ($('#meParent').value === '__auto' ? null : $('#meParent').value) !== aktuell,
++        parent: $('#meParent').value === '__auto' ? null : $('#meParent').value, mitladen: laden.checked, parentGeaendert: laden.checked !== !!m.verbunden || ($('#meParent').value === '__auto' ? null : $('#meParent').value) !== aktuell,
+         note: $('#meNote').value.trim(), noteGeaendert: isAdmin() && $('#meNote').value.trim() !== (ML.notizen[m.name] || ''),
+       });
+     };
+@@ -1068,11 +1153,17 @@ document.addEventListener('click', async (e) => {
+   const m = (S.status?.models?.list || []).find((x) => x.name === b.dataset.me);
+   if (!m) return;
+   await mlNotizen();
+-  const r = await meBox(m);
++  let bildrolle = m.bildrolle;
++  if (/\.(gguf|safetensors)$/i.test(m.name)) {
++    try { bildrolle = (await api('/api/v1/models/bildrolle?name='+encodeURIComponent(m.name))).rolle; }
++    catch { bildrolle = null; }
++  }
++  const r = await meBox({...m, bildrolle:bildrolle || m.verbunden});
+   if (!r) return;
+   try {
+     if (r.tagsGeaendert) await api('/api/v1/models/tags', { body: { name: m.name, tags: r.tags } });
+-    if (r.parentGeaendert) await api('/api/v1/models/zuordnung', { body: { name: m.name, gehoert_zu: r.parent } });
++    if (r.parentGeaendert) await api('/api/v1/models/zuordnung', { body: { name: m.name, gehoert_zu: r.parent, mitladen:r.mitladen } });
++    if (r.parentGeaendert) await loadBild(true);
+     if (r.noteGeaendert) { await api('/api/v1/models/bemerkung', { body: { name: m.name, text: r.note } }); if (r.note) ML.notizen[m.name] = r.note; else delete ML.notizen[m.name]; }
+     toast(r.tagsGeaendert || r.parentGeaendert || r.noteGeaendert ? 'Gespeichert.' : 'Nichts geändert.', 'ok');
+   } catch (err) { toast(err.message, 'err'); }
+@@ -1652,11 +1743,11 @@ async function dlDateien(eingabe) {
+   if (!r.dateien.length) { box.innerHTML = '<div class="empty">Keine Datei, die KoboldCpp laden kann (.gguf, .safetensors, Whisper-.bin, ESRGAN-.pth).</div>'; return; }
+   const opts = (sel) => Object.entries(r.ziele).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(v)}</option>`).join('');
+   const zeilen = r.dateien.map((d, i) => `<div class="mw-item dl-datei"><input type="checkbox" data-dl-i="${i}" ${d.pfad === r.vorauswahl ? 'checked' : ''}>
+-    <div class="grow"><b>${esc(d.name)}</b><span class="tiny muted">${bytes(d.groesse)}${d.teile > 1 ? ` · Teil eines ${d.teile}-teiligen Modells (alle Teile kommen mit)` : ''}${d.pfad !== d.name ? ` · ${esc(d.pfad)}` : ''}</span>
++    <div class="grow"><b>${esc(d.name)}</b><div class="tiny" id="fit${i}"></div><span class="tiny muted">${bytes(d.groesse)}${d.teile > 1 ? ` · Teil eines ${d.teile}-teiligen Modells (alle Teile kommen mit)` : ''}${d.pfad !== d.name ? ` · ${esc(d.pfad)}` : ''}</span>
+     ${d.hinweis ? `<div class="tiny muted">⚠ ${esc(d.hinweis)}</div>` : ''}</div>
+     <select data-dl-ziel="${i}">${opts(d.ziel)}</select></div>`).join('');
+   box.innerHTML = `${r.gesperrt ? `<p class="tiny muted">🔐 Gesperrtes Modell: erst auf <a href="https://huggingface.co/${esc(r.repo)}" target="_blank" rel="noopener noreferrer">der Modellseite</a> zustimmen und unten den Zugangsschlüssel eintragen.</p>` : ''}
+-    <div class="mw-list">${zeilen}</div><p class="tiny muted" id="dlSumme"></p>
++    <details class="rat"><summary>Download-Ampel · Speicherbedarf und Beispiele</summary><div id="dlRat"></div></details><div class="mw-list">${zeilen}</div><p class="tiny muted" id="dlSumme"></p>
+     <button class="btn primary" id="dlStart" disabled>Herunterladen</button>`;
+   dlSumme();
+ }
+@@ -1671,6 +1762,7 @@ function dlGewaehlt() {
+ function dlSumme() {
+   const wahl = dlGewaehlt(), el = $('#dlSumme');
+   if (!el) return;
++  downloadAmpeln();
+   const summe = wahl.reduce((n, w) => n + w.d.groesse, 0);
+   const ziele = [...new Set(wahl.map((w) => w.ziel))];
+   const platz = ziele.map((z) => { const p = S.dl?.platz?.[z]; return p ? `${esc(S.dlRepo.ziele[z])}: <code>${esc(p.ordner)}</code>, frei ${bytes(p.frei)}` : esc(S.dlRepo.ziele[z]); }).join(' · ');
+diff --git a/web/index.html b/web/index.html
+index fd031b7..42c2567 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -231,6 +231,21 @@
+ 
+       <!-- KI -->
+       <section id="tab-ki" class="tab">
++        <nav class="klinks"><a href="#bestand">Modellbibliothek</a><a href="#kiState2">KoboldCpp</a><a href="#bmModell">Bild-KI</a><a href="#hfBody">Helfer</a></nav>
++        <div class="card glass" id="bestand">
++          <div class="card-h"><h3>Modellbibliothek</h3><div class="row gap"><span class="tiny muted" id="modelsInfo"></span><button class="btn small" id="modelsScan">Neu durchsuchen</button></div></div>
++          <details class="rat"><summary>Was passt auf meinen KI-PC?</summary><div id="mlRat"></div></details>
++          <div class="row gap wrap ml-filter">
++            <input id="mlSuche" type="search" placeholder="Modell, Tag oder Bemerkung suchen" maxlength="80">
++            <div class="seg wrap" id="mlBereich"><button data-b="" class="active">Alle</button><button data-b="sprache">💬 Sprache</button><button data-b="bild">🎨 Bild</button><button data-b="helfer">🧰 Helfer</button><button data-b="sonst">Sonstige</button></div>
++            <select aria-label="Ansicht" id="mlAnsicht"><option value="">Alle Dateien</option><option value="link">Verknüpfungen</option><option value="offen">Zubehör prüfen</option><option value="aktiv">Geladen</option></select>
++            <select id="mlTag" title="Nach Tag filtern"><option value="">Alle Tags</option></select>
++            <label class="check tiny"><input type="checkbox" id="mlZusatz" checked> Zusätze zeigen</label>
++          </div>
++          <div id="mlFehlt"></div><p class="tiny muted" id="modelsHint"></p>
++          <div class="table-wrap"><table class="table mtable" id="modelsTable"></table></div>
++        </div>
++
+         <div class="grid g2">
+           <div class="card glass">
+             <div class="card-h"><h3>KoboldCpp</h3><span id="kiState2" class="pill small">–</span></div>
+@@ -304,17 +319,6 @@
+           <div class="card-h"><h3>Helfer neben der KI</h3><button class="btn small" id="hfReload">Neu laden</button></div>
+           <div id="hfBody"><div class="muted">Lade …</div></div>
+         </div>
+-        <div class="card glass">
+-          <div class="card-h"><h3>Alle Modelle in der VM</h3><div class="row gap"><span class="tiny muted" id="modelsInfo"></span><button class="btn small" id="modelsScan">Neu durchsuchen</button></div></div>
+-          <div class="row gap wrap ml-filter">
+-            <input id="mlSuche" type="search" placeholder="Modell, Tag oder Bemerkung suchen" maxlength="80">
+-            <div class="seg wrap" id="mlBereich"><button data-b="" class="active">Alle</button><button data-b="sprache">💬 Sprache</button><button data-b="bild">🎨 Bild</button><button data-b="helfer">🧰 Helfer</button><button data-b="sonst">Sonstige</button></div>
+-            <select id="mlTag" title="Nach Tag filtern"><option value="">Alle Tags</option></select>
+-            <label class="check tiny"><input type="checkbox" id="mlZusatz" checked> Zusätze zeigen</label>
+-          </div>
+-          <p class="tiny muted" id="modelsHint"></p>
+-          <div class="table-wrap"><table class="table mtable" id="modelsTable"></table></div>
+-        </div>
+       </section>
+ 
+       <!-- Downloads (privat, nur Admin) -->
+@@ -480,7 +484,9 @@
+       <div id="meTags" class="tag-pick"></div>
+       <div class="row gap"><input id="meTagNew" maxlength="24" placeholder="Eigener Tag, z. B. Telegram"><button type="button" class="btn small" id="meTagAdd">Dazu</button><button type="button" class="btn small ghost hidden" id="meTagAuto">Tags wieder automatisch</button></div></div>
+     <div class="plan-sec"><b>Gehört zu</b><span class="tiny muted">Ist das ein Zusatz (z. B. Sehteil, VAE, LoRA) für ein anderes Modell?</span>
+-      <select id="meParent"></select></div>
++      <select id="meParent" aria-label="Hauptmodell"></select>
++      <label class="check"><input type="checkbox" id="meLaden"> Beim Bildstart mitladen</label>
++      <span class="tiny muted" id="meRat"></span></div>
+     <div class="plan-sec" id="meNoteSec"><b>Bemerkung 🔒</b><span class="tiny muted">Nur für dich (Admin). Werkraum und andere Zugänge sehen sie nicht.</span>
+       <textarea id="meNote" rows="4" maxlength="2000" placeholder="z. B. malt gut Landschaften, Hände oft schlecht"></textarea></div>
+     <div class="row gap end"><button type="button" class="btn ghost" id="meNo">Abbrechen</button><button class="btn primary" id="meYes">Speichern</button></div>
+diff --git a/web/style.css b/web/style.css
+index 746357b..d2f3b94 100644
+--- a/web/style.css
++++ b/web/style.css
+@@ -512,3 +512,19 @@ a.pill { text-decoration: none; cursor: pointer; }
+   #connInfo.kv > div:nth-child(even) { text-align: left; margin-bottom: 8px; }
+   .kv > div:nth-child(even) code { overflow-wrap: anywhere; }
+ }
++
++.klinks,.fitrow {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
++.klinks a {color:var(--text);padding:8px 12px;border:1px solid var(--line);border-radius:16px;text-decoration:none}
++.klinks a:hover,.rat summary:hover {color:#38e1ff}
++#bestand,#kiState2,#bmModell,#hfBody {scroll-margin-top:100px}
++.rat {font-size:13px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;overflow:auto;line-height:1.55}
++.rat summary {cursor:pointer;font-weight:600}
++.rat[open] summary {margin-bottom:14px}
++.fit,.fitrow b {font-size:12px;font-weight:600}
++.fit.gruen,.fitrow b {color:#52dcae}
++.fit.gelb {color:#ffcb6b}
++.fit.rot {color:#ff859a}
++.fit.grau {color:var(--muted)}
++#meParent {max-width:100%}
++#bestand .ml-gruppe th {background:rgba(120,150,255,.07);padding:10px;border-radius:8px}
++#bestand .ml-datei {overflow-wrap:anywhere}
