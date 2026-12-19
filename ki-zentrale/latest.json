@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.16.0",
-  "datei": "ki-zentrale-1.16.0.tar.gz",
-  "groesse": 345414,
-  "sha256": "fb243abf2c652842ba5e6ed10cabd164e5911a54f8141aa1aa10e1398f4c4cfb",
+  "version": "1.16.1",
+  "datei": "ki-zentrale-1.16.1.tar.gz",
+  "groesse": 345481,
+  "sha256": "0e4a3e794b0d2b9a5cc33d343dab6126db04182b21aa2cff8108613d1b7504b9",
   "schluessel": "werkraum-2026-1",
-  "signatur": "3QUgZBkI68u3fDpoy2jwx0xlWUN81+064wR7Qe/xBIEpRPHBxHyYaZaDKwhDscB31MxSFkCTIm/i01LjALMTCg==",
+  "signatur": "og3WXeM5ncOTmi+UweT9PxQO8hEX7hf0ZQRid1EwQMDebtxcI5IUoaABxrUwNf8DuNV/zGeJvymng5kURluOCw==",
   "datum": "2026-12-19",
   "notizen": [
-    "Flux.2-Modelle als safetensors im Ordner sdxl werden richtig erkannt und mit Qwen3-Text-KI (--sdllm) und Flux.2-VAE gestartet – wie die GGUF-Varianten. Begleit-KI auch dort wählbar.",
-    "Standard-Bildmodell frei wählbar (★ „Als Standard“ unter Bild-KI): Werkraum, Telegram und VW malen damit, wenn kein Modell gewählt ist. Bearbeiten nutzt weiter Qwen-Image, falls das Standardmodell nur malen kann."
+    "Flux.2-Decoder (small_decoder, full_encoder_small_decoder) gelten als VAE und sind im Profil eines Flux.2-Modells wählbar, statt als defektes Bildmodell in der Auswahl zu stehen.",
+    "Unbekannte Dateien im Ordner sdxl erscheinen nicht mehr als „bereit“. Umlaute in Meldungen der VM werden richtig angezeigt."
   ],
-  "installer": "ki-zentrale-install-1.16.0.sh"
+  "installer": "ki-zentrale-install-1.16.1.sh"
 }
