@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.21.1",
-  "datei": "ki-zentrale-1.21.1.tar.gz",
-  "groesse": 366792,
-  "sha256": "b0ce252d1f076d7c34f0123ab4f4438fbabfbbebf9a82a1100cfea6082bba527",
+  "version": "1.21.2",
+  "datei": "ki-zentrale-1.21.2.tar.gz",
+  "groesse": 367432,
+  "sha256": "5f0ea316830f64dafdbc0da6065f5b4f44462487a6ecb70f0c08edb169394eed",
   "schluessel": "werkraum-2026-1",
-  "signatur": "LKY/pXqxqwwWh7WO6oW8beSgASCGac//Rjz91K+Kp4XUZw4HcargzP7IX7jrZD8gnLRXQZ1j6azYF8pUeWoWBw==",
+  "signatur": "v/vT9RBF+WO91iV1lW6rphKy1HrjeAFenSkswKfTF8p6GbWNGFXS0bhQfeOeNw8k/8Aij9+ZWe5WnGWhcYS2Cg==",
   "datum": "2026-12-19",
   "notizen": [
-    "Eigene Modellnamen aus „KI & Modelle“ gelten jetzt auch für VW, Telegram und Werkraum. Ändern und den Originalnamen sehen kannst du nur dort.",
-    "Startet die Zentrale neu, während ein Bildmodell geladen ist, schaltet sie wieder von selbst zum Sprachmodell zurück."
+    "Modell umbenennen: unter KI & Modelle auf den Modellnamen oder ⚙ klicken. Das Namensfeld steht ganz oben, der Originalname klein darunter.",
+    "Der neue Name erscheint überall, auch beim Aussuchen und Laden in VW. „Original verwenden“ stellt den alten Namen wieder her."
   ],
-  "installer": "ki-zentrale-install-1.21.1.sh"
+  "installer": "ki-zentrale-install-1.21.2.sh"
 }
