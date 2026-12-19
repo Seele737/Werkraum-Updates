@@ -1,16 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.20.0",
-  "datei": "ki-zentrale-1.20.0.tar.gz",
-  "groesse": 365083,
-  "sha256": "f540ead35327bdec7833bfb149400fed78e7845e90c279d97fce4889f9a713e4",
+  "version": "1.21.1",
+  "datei": "ki-zentrale-1.21.1.tar.gz",
+  "groesse": 366792,
+  "sha256": "b0ce252d1f076d7c34f0123ab4f4438fbabfbbebf9a82a1100cfea6082bba527",
   "schluessel": "werkraum-2026-1",
-  "signatur": "qVmx8fGadhhBn5e0vU82CjhEO/h+FGC4KvGBh2MCI3b6Uztrkxa69c5+xkidkDJf3iJdwx2+bZusCBgqc38tDA==",
+  "signatur": "LKY/pXqxqwwWh7WO6oW8beSgASCGac//Rjz91K+Kp4XUZw4HcargzP7IX7jrZD8gnLRXQZ1j6azYF8pUeWoWBw==",
   "datum": "2026-12-19",
   "notizen": [
-    "Im neuen KI-Chat stehen Absender und Uhrzeit klein bei jeder Nachricht.",
-    "Chats können im Browser mit einem eigenen Schlüssel verschlüsselt gespeichert werden. Dafür ist HTTPS oder localhost erforderlich.",
-    "Unter Bild malen kannst du fertige Bilder direkt als PNG herunterladen."
+    "Eigene Modellnamen aus „KI & Modelle“ gelten jetzt auch für VW, Telegram und Werkraum. Ändern und den Originalnamen sehen kannst du nur dort.",
+    "Startet die Zentrale neu, während ein Bildmodell geladen ist, schaltet sie wieder von selbst zum Sprachmodell zurück."
   ],
-  "installer": "ki-zentrale-install-1.20.0.sh"
+  "installer": "ki-zentrale-install-1.21.1.sh"
 }
