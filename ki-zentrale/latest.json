@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.14.1",
-  "datei": "ki-zentrale-1.14.1.tar.gz",
-  "groesse": 334492,
-  "sha256": "268a0fe84064d29f84ec2a40cd62132f6b3fe77a8f9cf649b70210c3ebc5443b",
+  "version": "1.15.1",
+  "datei": "ki-zentrale-1.15.1.tar.gz",
+  "groesse": 343566,
+  "sha256": "8c6099051d6d214757b1ed4c5b13944523fe30bf0b3ca4fe137515acf0a026ee",
   "schluessel": "werkraum-2026-1",
-  "signatur": "SC2sD3/4JFSiIo7rmjjFARXaFuPNPnCZby25MSgUg+4f5FiG7GrkYVNYkxWASAn5Gkd+TbuZ5YYFFrtyPs8SBQ==",
+  "signatur": "CCL7ZD40LnYAeWKfhONBpZJkfXnZW1DL0kUcG08wFhdTNuom+Nv4nAeLsJQdLrnyUYz4iBOt7xwWQvkj1+EtAQ==",
   "datum": "2026-12-19",
   "notizen": [
-    "Flux.2 Klein: Lädt mit einer Qwen3-Text-KI (4B oder 8B, als Begleit-KI wählbar) und der Flux.2-VAE aus dem Bildordner. Fehlt etwas, steht genau dabei, was.",
-    "Flux-Modelle nutzen jetzt die Option --sdllm der aktuellen KoboldCpp (vorher --sdt5xxl, das 1.122 nicht mehr kennt)."
+    "SDXL-, Pony- und Illustrious-Modelle im Ordner sdxl gelten wieder als Bildmodelle, nicht als Textteile. LoRA-Dateien wie „…_r256_…“ werden als LoRA erkannt.",
+    "Die Modellbibliothek liest den Stand der Bild-KI nach einem Neustart selbst nach. Vorhandene VAE, Text- und Sehteile erscheinen nicht mehr fälschlich als „fehlt“."
   ],
-  "installer": "ki-zentrale-install-1.14.1.sh"
+  "installer": "ki-zentrale-install-1.15.1.sh"
 }
