@@ -1,14 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.12.1",
-  "datei": "ki-zentrale-1.12.1.tar.gz",
-  "groesse": 328100,
-  "sha256": "fd632ea8967ec56d707e5abf2e7540126dad1a993c3b5d7ec9c1bfe1bef7473b",
+  "version": "1.14.1",
+  "datei": "ki-zentrale-1.14.1.tar.gz",
+  "groesse": 334492,
+  "sha256": "268a0fe84064d29f84ec2a40cd62132f6b3fe77a8f9cf649b70210c3ebc5443b",
   "schluessel": "werkraum-2026-1",
-  "signatur": "0SXYcWonPAchaDbaVwKK0mlP54nfxXA3B37IJWTlozp77pZe08Ol5ZK8I91xLe3HOwXdTyUDWF9iqIkvykNVCw==",
-  "datum": "2026-12-18",
+  "signatur": "SC2sD3/4JFSiIo7rmjjFARXaFuPNPnCZby25MSgUg+4f5FiG7GrkYVNYkxWASAn5Gkd+TbuZ5YYFFrtyPs8SBQ==",
+  "datum": "2026-12-19",
   "notizen": [
-    "Kleine Korrektur: Die Absturz-Erkennung und „KI zurücksetzen“ legen den neuen Helfer in der VM selbst ab, auch wenn sie als Erstes benutzt werden."
+    "Flux.2 Klein: Lädt mit einer Qwen3-Text-KI (4B oder 8B, als Begleit-KI wählbar) und der Flux.2-VAE aus dem Bildordner. Fehlt etwas, steht genau dabei, was.",
+    "Flux-Modelle nutzen jetzt die Option --sdllm der aktuellen KoboldCpp (vorher --sdt5xxl, das 1.122 nicht mehr kennt)."
   ],
-  "installer": "ki-zentrale-install-1.12.1.sh"
+  "installer": "ki-zentrale-install-1.14.1.sh"
 }
