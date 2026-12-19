@@ -1,15 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.16.1",
-  "datei": "ki-zentrale-1.16.1.tar.gz",
-  "groesse": 345481,
-  "sha256": "0e4a3e794b0d2b9a5cc33d343dab6126db04182b21aa2cff8108613d1b7504b9",
+  "version": "1.16.2",
+  "datei": "ki-zentrale-1.16.2.tar.gz",
+  "groesse": 345516,
+  "sha256": "967b2192a0cddb8e9a76092e0664cff3dc3a3e81df4c72eb21e0f62511b33ee6",
   "schluessel": "werkraum-2026-1",
-  "signatur": "og3WXeM5ncOTmi+UweT9PxQO8hEX7hf0ZQRid1EwQMDebtxcI5IUoaABxrUwNf8DuNV/zGeJvymng5kURluOCw==",
+  "signatur": "HJnXzbDYnSLXxPmmtcJrHgnrHyQohhhKsdqFQkTD0XHbkI7cvJ8wCmbaFTKXMFS+APKSRj8G1yKrRcvc6wCFAA==",
   "datum": "2026-12-19",
   "notizen": [
-    "Flux.2-Decoder (small_decoder, full_encoder_small_decoder) gelten als VAE und sind im Profil eines Flux.2-Modells wählbar, statt als defektes Bildmodell in der Auswahl zu stehen.",
-    "Unbekannte Dateien im Ordner sdxl erscheinen nicht mehr als „bereit“. Umlaute in Meldungen der VM werden richtig angezeigt."
+    "Decoder- und VAE-Dateien im Ordner sdxl (z. B. small_decoder) stehen nicht mehr als Bildmodell in der Auswahl – sie sind Zubehör und im Profil als VAE wählbar."
   ],
-  "installer": "ki-zentrale-install-1.16.1.sh"
+  "installer": "ki-zentrale-install-1.16.2.sh"
 }
