@@ -1,15 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.21.3",
-  "datei": "ki-zentrale-1.21.3.tar.gz",
-  "groesse": 367545,
-  "sha256": "f4d326b90fb485aa6ec1a11d5631c0c76e452b354657e64c4847f96b28aad1f8",
+  "version": "1.23.0",
+  "datei": "ki-zentrale-1.23.0.tar.gz",
+  "groesse": 370218,
+  "sha256": "e57429ae0d7aed548728fc0adfe4f88e755f008685979d9b43695cfbea482b99",
   "schluessel": "werkraum-2026-1",
-  "signatur": "TBiukW2Q5bdQCPib53CJ/WlUcNAtod402uW9hRifGSQYCLvBKn0ZO+ZKNYyP8sDsXQlRbhBfF787U2dOb618Aw==",
-  "datum": "2026-12-19",
+  "signatur": "XSmrZeA8e31kS7QcydwYL4atnPM1cPErAiP+lhkDU067snOP/YWd3uNfQKu/bmLHp0faSTbCX22Iga7nR+WaDg==",
+  "datum": "2026-12-22",
   "notizen": [
-    "Modellnamen lassen sich jetzt wirklich ändern: Der Name steht zum Markieren im Feld, auch „Speichern“ unten übernimmt ihn, und es geht auch, wenn die KI-VM schläft.",
-    "Behoben: „Speichern“ legte aus dem neuen Modellnamen versehentlich ein Profil an."
+    "Mehrere Schlüssel: Unter „Werkraum“ legst du für jedes Gerät oder Programm einen eigenen an und gibst ihm einen Namen, z. B. „VW“ oder „Mac“. Vorhandene Schlüssel gelten weiter.",
+    "Jeden Schlüssel kannst du einzeln umbenennen, neu erzeugen oder löschen. Du siehst, wann und von welcher Adresse er zuletzt benutzt wurde.",
+    "Behoben: „Kopieren“ beim neuen Schlüssel tat über http:// nichts."
   ],
-  "installer": "ki-zentrale-install-1.21.3.sh"
+  "installer": "ki-zentrale-install-1.23.0.sh"
 }
