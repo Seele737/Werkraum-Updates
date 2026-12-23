@@ -1,16 +1,17 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.23.0",
-  "datei": "ki-zentrale-1.23.0.tar.gz",
-  "groesse": 370218,
-  "sha256": "e57429ae0d7aed548728fc0adfe4f88e755f008685979d9b43695cfbea482b99",
+  "version": "1.24.0",
+  "datei": "ki-zentrale-1.24.0.tar.gz",
+  "groesse": 387257,
+  "sha256": "2b842876861ea43b90a6362d3b0736250e33d183e088db9b7a9ddd68129175c4",
   "schluessel": "werkraum-2026-1",
-  "signatur": "XSmrZeA8e31kS7QcydwYL4atnPM1cPErAiP+lhkDU067snOP/YWd3uNfQKu/bmLHp0faSTbCX22Iga7nR+WaDg==",
-  "datum": "2026-12-22",
+  "signatur": "LEZ7qCTM5RiOMpEQ/93YO2a2AivKHUKjmGGSppHoiW/OBRSQIU3jOn4V6Uim43FSAlPP0oSg0GM+6oRc3bKVAQ==",
+  "datum": "2026-12-23",
   "notizen": [
-    "Mehrere Schlüssel: Unter „Werkraum“ legst du für jedes Gerät oder Programm einen eigenen an und gibst ihm einen Namen, z. B. „VW“ oder „Mac“. Vorhandene Schlüssel gelten weiter.",
-    "Jeden Schlüssel kannst du einzeln umbenennen, neu erzeugen oder löschen. Du siehst, wann und von welcher Adresse er zuletzt benutzt wurde.",
-    "Behoben: „Kopieren“ beim neuen Schlüssel tat über http:// nichts."
+    "Zusatzdateien werden jetzt richtig zugeordnet, auch wenn sie nur „mmproj-F16.gguf“ heißen: Es zählen Herkunft, Dateikopf und Maße, nicht nur der Name. Vorhandene Dateien musst du weder umbenennen noch neu laden.",
+    "Das Auswahlmenü zeigt Größe, Herkunft und ob die Datei passt, dazu einen Vorschlag. Unsichere Dateien sind mit Warnung wählbar, nachweislich falsche bleiben gesperrt. Fehlt etwas, stehen Grund und Download-Knopf dabei.",
+    "Downloads mit Allerweltsnamen bekommen einen eindeutigen Namen, z. B. „mmproj-Qwen3-VL-8B-Instruct-F16.gguf“. Vorhandene Dateien werden nie überschrieben.",
+    "Gilt für alle Modelle, auch für VAE, CLIP, T5 und LoRA der Bild-KI."
   ],
-  "installer": "ki-zentrale-install-1.23.0.sh"
+  "installer": "ki-zentrale-install-1.24.0.sh"
 }
