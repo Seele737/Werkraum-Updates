@@ -1,21 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.25.0",
-  "datei": "ki-zentrale-1.25.0.tar.gz",
-  "groesse": 401814,
-  "sha256": "3f6a2c6a9853cf08e294bbf06d27cc13cd8ce8148074387652eaecb1e1584502",
+  "version": "1.26.0",
+  "datei": "ki-zentrale-1.26.0.tar.gz",
+  "groesse": 412272,
+  "sha256": "6a352142e68892ee161f1e43b3504a2a4f3e90c550657d3aa32f3d8ae81e2179",
   "schluessel": "werkraum-2026-1",
-  "signatur": "eoIIGPgPn3O0eZUsaVPRtoIUVvTACa31zNfYVmSspP7Ve33YdNzgiAXd12uJPISV5LEM6TecdU206ZRNUAwuAw==",
+  "signatur": "u00zNJmjmqdOcexUEzraRvD4RA5YlQss8++1tbX+CG8eKskpRlOqkQCV8LMizGB3xk4Vbx1kPieit9g4kYcSDw==",
   "datum": "2026-12-24",
   "notizen": [
-    "„KI & Modelle“ ist aufgeräumt: eine schlanke Liste mit Symbol und einem Satz, wofür jede KI da ist. Details erscheinen erst beim Anklicken, „Laden“ und „Malen“ stehen direkt daneben.",
-    "Sterne von 1 bis 10 je Fähigkeit, z. B. Programmieren, Deutsch, Bilder verstehen, Bilder oder Musik erstellen. Sie kommen automatisch aus Modellfamilie, Größe und Dateikopf und sind eine grobe Einordnung, kein Messwert.",
-    "„Beste KI für …“ sortiert deine Modelle nach einer Fähigkeit.",
-    "Die Übersicht zeigt alle deine KIs mit ihrer Hauptaufgabe.",
-    "„Nach Updates suchen“ sieht auf Hugging Face nach, ob eine Datei überarbeitet wurde oder es einen Nachfolger gibt, auf Wunsch jede Woche von selbst. Geladen wird nie automatisch.",
-    "Eigene Stimmen: Unter „Werkzeuge“ kannst du eine kurze Aufnahme deiner Stimme ablegen. Zum Sprechen braucht es noch das Modell Qwen3-TTS. Die Aufnahme bleibt in deiner VM.",
-    "Modelle aus mehreren Dateien erscheinen als eine KI mit der vollen Größe.",
-    "Behoben: Die Balken für den Speicherplatz auf der Übersicht waren zusammengedrückt."
+    "🎵 Lieder machen: Schreib unter „KI & Modelle“ → „Werkzeuge“ einen Wunsch, z. B. „ein ruhiges Lied über den Winter“. Die Sprach-KI schreibt den Text, die Musik-KI ACE-Step singt ihn.",
+    "Reicht der Grafikspeicher, läuft die Musik neben dem Sprachmodell. Sonst macht das Sprachmodell kurz Platz und kommt danach von selbst zurück.",
+    "Bild-KI und Musik-KI warten aufeinander und stören sich nicht."
   ],
-  "installer": "ki-zentrale-install-1.25.0.sh"
+  "installer": "ki-zentrale-install-1.26.0.sh"
 }
