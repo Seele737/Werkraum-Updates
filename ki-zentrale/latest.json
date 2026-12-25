@@ -1,16 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.28.0",
-  "datei": "ki-zentrale-1.28.0.tar.gz",
-  "groesse": 436766,
-  "sha256": "678cf378d1bb600068d61a44226acb37f13d47a72e4cb48ac1c012a42ce26479",
+  "version": "1.28.1",
+  "datei": "ki-zentrale-1.28.1.tar.gz",
+  "groesse": 436821,
+  "sha256": "372a4dfaf6e0f6d91ab619d449fca1e1836046d7faf30fe6fef6521c7c15ef11",
   "schluessel": "werkraum-2026-1",
-  "signatur": "pQXtf9xqzK42SRz4UYajWdp2ZwsJ/R3jkHRVj50ekwiQfUFoYI/d6B4wh4PYtEitkucbccrgr2B8JVNR5D4sAw==",
+  "signatur": "VQOsN7mwDXYyYdcy7iiBWPEroN5h0MrWea1AiMQNpuvbNXBaRx44EG2dNciJbLMAZVrd8iTn3A9cc3Io/XePDw==",
   "datum": "2026-12-25",
   "notizen": [
-    "🎬 Kurze Videos: „ein Fuchs läuft durch den Schnee“ oder ein Startbild genügt, 2 bis 5 Sekunden ohne Ton (Karte „Video machen“ unter „Werkzeuge“).",
-    "Das Sprachmodell macht dafür ein paar Minuten Platz und kommt danach von selbst zurück.",
-    "🔎 Eigene Internetsuche im Container, ohne fremden Suchdienst mit Konto. Werkraum, VW und Telegram nutzen sie."
+    "Behoben: Bei zwei Videos direkt nacheinander versuchte das Sprachmodell immer wieder zu starten."
   ],
-  "installer": "ki-zentrale-install-1.28.0.sh"
+  "installer": "ki-zentrale-install-1.28.1.sh"
 }
