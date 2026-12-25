@@ -1,14 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.27.1",
-  "datei": "ki-zentrale-1.27.1.tar.gz",
-  "groesse": 429088,
-  "sha256": "aec1b28443a2d505ed6a0ef1d988e7848d37d0debdc0a10ab1bac3f1ea2541b1",
+  "version": "1.28.0",
+  "datei": "ki-zentrale-1.28.0.tar.gz",
+  "groesse": 436766,
+  "sha256": "678cf378d1bb600068d61a44226acb37f13d47a72e4cb48ac1c012a42ce26479",
   "schluessel": "werkraum-2026-1",
-  "signatur": "WDjAlGa4cQF13o50Qb2/JsuWtFEFBRBqxg/xl5D6YvzVSWT5rRX69+Ka4iRVJzoX7duxBx50E6v6JTcolH58AQ==",
+  "signatur": "pQXtf9xqzK42SRz4UYajWdp2ZwsJ/R3jkHRVj50ekwiQfUFoYI/d6B4wh4PYtEitkucbccrgr2B8JVNR5D4sAw==",
   "datum": "2026-12-25",
   "notizen": [
-    "Behoben: „Jetzt mit Helfern neu starten“ blieb sichtbar, obwohl alles lief, wenn das Modell den Sehteil aus seinen eigenen Einstellungen lädt."
+    "🎬 Kurze Videos: „ein Fuchs läuft durch den Schnee“ oder ein Startbild genügt, 2 bis 5 Sekunden ohne Ton (Karte „Video machen“ unter „Werkzeuge“).",
+    "Das Sprachmodell macht dafür ein paar Minuten Platz und kommt danach von selbst zurück.",
+    "🔎 Eigene Internetsuche im Container, ohne fremden Suchdienst mit Konto. Werkraum, VW und Telegram nutzen sie."
   ],
-  "installer": "ki-zentrale-install-1.27.1.sh"
+  "installer": "ki-zentrale-install-1.28.0.sh"
 }
