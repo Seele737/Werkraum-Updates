@@ -1,16 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.27.0",
-  "datei": "ki-zentrale-1.27.0.tar.gz",
-  "groesse": 428991,
-  "sha256": "9cf049c8ac1e12bd9fe66d8cbb81a5de343da6d913c530337dc0213ab8c9768c",
+  "version": "1.27.1",
+  "datei": "ki-zentrale-1.27.1.tar.gz",
+  "groesse": 429088,
+  "sha256": "aec1b28443a2d505ed6a0ef1d988e7848d37d0debdc0a10ab1bac3f1ea2541b1",
   "schluessel": "werkraum-2026-1",
-  "signatur": "/WRFK7HTqaxAGgI2l5EtKeg+IqqMNBibyJsUbVMxy8iNcFGAZc+kGIwc3fo2zn2LaLxbO1L03PQPj6AojsdSBA==",
+  "signatur": "WDjAlGa4cQF13o50Qb2/JsuWtFEFBRBqxg/xl5D6YvzVSWT5rRX69+Ka4iRVJzoX7duxBx50E6v6JTcolH58AQ==",
   "datum": "2026-12-25",
   "notizen": [
-    "🧊 3D-Modell aus einem Bild: unter „KI & Modelle“ → „Werkzeuge“ ein Bild wählen, das Modell drehen und für den 3D-Druck (STL) oder mit Farben (GLB) speichern.",
-    "Das rechnet nur der Prozessor. Das Sprachmodell läuft dabei einfach weiter.",
-    "Behoben: Lieder ließen sich auf der Seite der KI-Zentrale nicht abspielen, nur speichern."
+    "Behoben: „Jetzt mit Helfern neu starten“ blieb sichtbar, obwohl alles lief, wenn das Modell den Sehteil aus seinen eigenen Einstellungen lädt."
   ],
-  "installer": "ki-zentrale-install-1.27.0.sh"
+  "installer": "ki-zentrale-install-1.27.1.sh"
 }
