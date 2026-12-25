@@ -1,14 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.28.1",
-  "datei": "ki-zentrale-1.28.1.tar.gz",
-  "groesse": 436821,
-  "sha256": "372a4dfaf6e0f6d91ab619d449fca1e1836046d7faf30fe6fef6521c7c15ef11",
+  "version": "1.29.0",
+  "datei": "ki-zentrale-1.29.0.tar.gz",
+  "groesse": 459409,
+  "sha256": "6025b1acd3e1eab508876dc63ea0b419d06e0a82ebd5d265b9624e877ba5d170",
   "schluessel": "werkraum-2026-1",
-  "signatur": "VQOsN7mwDXYyYdcy7iiBWPEroN5h0MrWea1AiMQNpuvbNXBaRx44EG2dNciJbLMAZVrd8iTn3A9cc3Io/XePDw==",
+  "signatur": "1CDF4mxbBB81+ivqC85ZD1cas1bqFiRQ+oOnJWLnuahNzGNiek7AIHR6r133XBQxR4TcM7Re2cf1c0TTX/MtDg==",
   "datum": "2026-12-25",
   "notizen": [
-    "Behoben: Bei zwei Videos direkt nacheinander versuchte das Sprachmodell immer wieder zu starten."
+    "🎬 Videos mit Ton: LTX 2.5 nutzt alle 7 Teile zusammen und nie mit deiner Bild-KI. Einmal „LTX einrichten“ drücken (Karte „Video machen“ unter „Werkzeuge“).",
+    "„mit LTX“ oder „mit Wan“ im Wunsch wählt für ein einzelnes Video.",
+    "Downloads sind nach dem Ersteller auf Hugging Face sortiert und lassen sich danach filtern."
   ],
-  "installer": "ki-zentrale-install-1.28.1.sh"
+  "installer": "ki-zentrale-install-1.29.0.sh"
 }
