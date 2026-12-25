@@ -1,16 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.29.0",
-  "datei": "ki-zentrale-1.29.0.tar.gz",
-  "groesse": 459409,
-  "sha256": "6025b1acd3e1eab508876dc63ea0b419d06e0a82ebd5d265b9624e877ba5d170",
+  "version": "1.29.1",
+  "datei": "ki-zentrale-1.29.1.tar.gz",
+  "groesse": 459480,
+  "sha256": "c27934d0ffa7c0e7421b8fed2f12aa419f0cf2ac905e0073b4627d88f7f23fe4",
   "schluessel": "werkraum-2026-1",
-  "signatur": "1CDF4mxbBB81+ivqC85ZD1cas1bqFiRQ+oOnJWLnuahNzGNiek7AIHR6r133XBQxR4TcM7Re2cf1c0TTX/MtDg==",
+  "signatur": "txD3rFldWfZUJoLeGN4eceK6ZEpPm1h1Hk8LDSLyXZjQQb9e0d7bOvKPPfmr3egFS5eXZvQh/F0+1EklW2mlCQ==",
   "datum": "2026-12-25",
   "notizen": [
-    "🎬 Videos mit Ton: LTX 2.5 nutzt alle 7 Teile zusammen und nie mit deiner Bild-KI. Einmal „LTX einrichten“ drücken (Karte „Video machen“ unter „Werkzeuge“).",
-    "„mit LTX“ oder „mit Wan“ im Wunsch wählt für ein einzelnes Video.",
-    "Downloads sind nach dem Ersteller auf Hugging Face sortiert und lassen sich danach filtern."
+    "Behoben: „LTX einrichten“ brach ab. Jetzt klappen Einrichtung und Videos mit Ton."
   ],
-  "installer": "ki-zentrale-install-1.29.0.sh"
+  "installer": "ki-zentrale-install-1.29.1.sh"
 }
