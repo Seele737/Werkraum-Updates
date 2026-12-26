@@ -1,17 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.30.0",
-  "datei": "ki-zentrale-1.30.0.tar.gz",
-  "groesse": 478479,
-  "sha256": "e786f680e7148d2ac0ed91950ea44cd5ea869ee0e4e3b7b1aaff58019afc6107",
+  "version": "1.30.1",
+  "datei": "ki-zentrale-1.30.1.tar.gz",
+  "groesse": 478996,
+  "sha256": "79402a0ac2b6e10ec471fdcf1914644fdde42ef3c30dc8a6423e50771ac2dbee",
   "schluessel": "werkraum-2026-1",
-  "signatur": "KP63DqtvQWJY1Kf6i82jrkQsM8hJy5/OVvLathkYS063jl+q+M6oV7VYr0XWEjLcRHhrIghtXH/mxsbORXBNCQ==",
+  "signatur": "OYLfJAjez5aEPR5uCCpAH9VnvzS+Nw5sKFPnacCuxRVNEmWnv5bLXBmkNaouB7FtzPYCeywIubatELEZFECUAg==",
   "datum": "2026-12-26",
   "notizen": [
-    "✦ „KI & Modelle“ ist neu geordnet: erst der Zweck (z. B. Programmieren, Bild zu Video, Musik), dann die passende KI. Zusammengehörige Teile sind ein Eintrag, Seltenes steht unter „Technik“.",
-    "Bei jedem Modell steht, von wem es ist. Danach kannst du filtern. Fehlt die Angabe, trägst du sie selbst ein.",
-    "🎬 Videos mit LTX: Gesprochenes bleibt Deutsch und ist gut zu hören, der Hintergrund ist leise. Länge bis 10 Sekunden, Video-KI, Format, Geräusche und Text wählst du selbst.",
-    "Werkraum ab 3.6 und VW ab 1.18 fragen vor dem Video danach."
+    "Behoben: Schlief der KI-PC nach einem Neustart der KI-Zentrale, waren bei Videos nur 5 Sekunden und keine Video-KI wählbar. Jetzt merkt sie sich, was bereit ist."
   ],
-  "installer": "ki-zentrale-install-1.30.0.sh"
+  "installer": "ki-zentrale-install-1.30.1.sh"
 }
