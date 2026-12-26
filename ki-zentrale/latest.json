@@ -1,15 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.31.0",
-  "datei": "ki-zentrale-1.31.0.tar.gz",
-  "groesse": 480908,
-  "sha256": "d26ea00d5166bd083a6c1448dfefd713f4b75634df538f509119d86a2aaf8f79",
+  "version": "1.31.1",
+  "datei": "ki-zentrale-1.31.1.tar.gz",
+  "groesse": 481173,
+  "sha256": "f51871eb492abdd4466addf17a1b2bf5366db1918579661a90a22db38445089b",
   "schluessel": "werkraum-2026-1",
-  "signatur": "0+ZFmLwortQFWtc/HeQQ1J5z1Smx/Vl+yPay2keq0Nds1f1r6KQ+n0yj+WBBPLUh1loc8eVzKKJc/3ww7Rn+Cg==",
+  "signatur": "HGIRBGfi47hm2jeKAm9QgICmIKDx3EduyD9CY7MLswZJpFKRAFC0j8zlNLmZspKD6asEl/OG0KSR0NkWlD3hCQ==",
   "datum": "2026-12-26",
   "notizen": [
-    "🎬 Videos mit LTX: Qualität „schnell“ (wie bisher, voreingestellt), „hoch“ oder „maximal“. „Hoch“ ist größer und schärfer, dauert aber ungefähr doppelt so lange. „Maximal“ ist Full HD und geht bis 3 Sekunden. Reicht der Speicher nicht, wird das Video eine Stufe tiefer fertig.",
-    "Bilder malen geht jetzt auch in Quer- und Hochformat. Damit können Werkraum ab 3.7 und VW ab 1.20 auf Wunsch erst ein Startbild zeigen, bevor gefilmt wird."
+    "Behoben: Kam ein Auftrag kurz nach dem Einschlafen des KI-PCs, wurde er nicht geweckt und der Auftrag brach nach 7 Minuten ab. Jetzt wird er in jedem Fall geweckt, auch mitten im Einschlafen."
   ],
-  "installer": "ki-zentrale-install-1.31.0.sh"
+  "installer": "ki-zentrale-install-1.31.1.sh"
 }
