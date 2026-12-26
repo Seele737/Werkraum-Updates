@@ -1,14 +1,17 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.29.1",
-  "datei": "ki-zentrale-1.29.1.tar.gz",
-  "groesse": 459480,
-  "sha256": "c27934d0ffa7c0e7421b8fed2f12aa419f0cf2ac905e0073b4627d88f7f23fe4",
+  "version": "1.30.0",
+  "datei": "ki-zentrale-1.30.0.tar.gz",
+  "groesse": 478479,
+  "sha256": "e786f680e7148d2ac0ed91950ea44cd5ea869ee0e4e3b7b1aaff58019afc6107",
   "schluessel": "werkraum-2026-1",
-  "signatur": "txD3rFldWfZUJoLeGN4eceK6ZEpPm1h1Hk8LDSLyXZjQQb9e0d7bOvKPPfmr3egFS5eXZvQh/F0+1EklW2mlCQ==",
-  "datum": "2026-12-25",
+  "signatur": "KP63DqtvQWJY1Kf6i82jrkQsM8hJy5/OVvLathkYS063jl+q+M6oV7VYr0XWEjLcRHhrIghtXH/mxsbORXBNCQ==",
+  "datum": "2026-12-26",
   "notizen": [
-    "Behoben: „LTX einrichten“ brach ab. Jetzt klappen Einrichtung und Videos mit Ton."
+    "✦ „KI & Modelle“ ist neu geordnet: erst der Zweck (z. B. Programmieren, Bild zu Video, Musik), dann die passende KI. Zusammengehörige Teile sind ein Eintrag, Seltenes steht unter „Technik“.",
+    "Bei jedem Modell steht, von wem es ist. Danach kannst du filtern. Fehlt die Angabe, trägst du sie selbst ein.",
+    "🎬 Videos mit LTX: Gesprochenes bleibt Deutsch und ist gut zu hören, der Hintergrund ist leise. Länge bis 10 Sekunden, Video-KI, Format, Geräusche und Text wählst du selbst.",
+    "Werkraum ab 3.6 und VW ab 1.18 fragen vor dem Video danach."
   ],
-  "installer": "ki-zentrale-install-1.29.1.sh"
+  "installer": "ki-zentrale-install-1.30.0.sh"
 }
