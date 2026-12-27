@@ -1,14 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.31.1",
-  "datei": "ki-zentrale-1.31.1.tar.gz",
-  "groesse": 481173,
-  "sha256": "f51871eb492abdd4466addf17a1b2bf5366db1918579661a90a22db38445089b",
+  "version": "1.32.0",
+  "datei": "ki-zentrale-1.32.0.tar.gz",
+  "groesse": 483900,
+  "sha256": "4cc6a265dc6ed3009b3d2d06b36f83ed9be38f1f2c8bdf030e4e7e9ba3bbdec1",
   "schluessel": "werkraum-2026-1",
-  "signatur": "HGIRBGfi47hm2jeKAm9QgICmIKDx3EduyD9CY7MLswZJpFKRAFC0j8zlNLmZspKD6asEl/OG0KSR0NkWlD3hCQ==",
-  "datum": "2026-12-26",
+  "signatur": "/myW2HwZKe5CxzbNmYzxSwq4vxFB3Hwl5BR2e6so6cWLXX5eSWCDyjWoYGrgeXPbXT2awUsAYvUA/ArSepMKDQ==",
+  "datum": "2026-12-27",
   "notizen": [
-    "Behoben: Kam ein Auftrag kurz nach dem Einschlafen des KI-PCs, wurde er nicht geweckt und der Auftrag brach nach 7 Minuten ab. Jetzt wird er in jedem Fall geweckt, auch mitten im Einschlafen."
+    "🎨 Bilder gibt es jetzt in drei Qualitäten, bei jeder Bild-KI: „schnell“ (wie bisher, voreingestellt), „hoch“ (größer oder feiner) und „maximal“ (das Beste, was die Bild-KI kann, dauert am längsten).",
+    "Reicht der Speicher nicht, wird das Bild etwas kleiner fertig statt gar nicht. Für Werkraum braucht es dazu Version 3.8, für VW 1.21."
   ],
-  "installer": "ki-zentrale-install-1.31.1.sh"
+  "installer": "ki-zentrale-install-1.32.0.sh"
 }
