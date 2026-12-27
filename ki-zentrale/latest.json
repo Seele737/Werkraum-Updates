@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.33.1",
-  "datei": "ki-zentrale-1.33.1.tar.gz",
-  "groesse": 485515,
-  "sha256": "13b383ddb6907bc2e016600719b2c282c423882b4167d287d77489cbb3984291",
+  "version": "1.33.2",
+  "datei": "ki-zentrale-1.33.2.tar.gz",
+  "groesse": 486104,
+  "sha256": "22a9cec07909d0d5bd2921c1cedbc33a1f7a7c9d09867885291f970d27c047a3",
   "schluessel": "werkraum-2026-1",
-  "signatur": "fKIBKA/JrOv5Vyjt5eEiWqJUIBhacRbh8Sydsqc9WCULqdup2Sj4xYVw5Zm0dvyuvWhEc6P2Mh4o+30X2xIzDQ==",
+  "signatur": "WQ4m+jIBRTGgT5MoZ+zIRsQmXpAB5cdFlduVbFfuM2aBUMbJFAXT6EHaoq1NX7oA/zu1A7y+uOSpWne+8rFVCg==",
   "datum": "2026-12-27",
   "notizen": [
-    "Behoben: Antwortete Proxmox beim geplanten Herunterfahren kurz nicht, galten VMs und Container schon als aus. Jetzt wartet die Zentrale weiter und lässt den KI-PC im Zweifel an.",
-    "Behoben: Kannte KoboldCpp die eingestellte LoRA-Stärke nicht, ließ sich das Bildmodell nicht laden. Jetzt lädt es ohne diese Einstellung."
+    "Behoben: War eine Bild-KI fest geladen, wurden Videos und Lieder abgelehnt, auch aus Werkraum und VW. Jetzt macht die Bild-KI von selbst Platz.",
+    "Neu unter „KI & Modelle“: Ist eine Bild-KI fest geladen, steht das oben, mit dem Knopf „Zurück zur Standard-KI“. Auch ein anderes Sprachmodell lässt sich dann wieder laden."
   ],
-  "installer": "ki-zentrale-install-1.33.1.sh"
+  "installer": "ki-zentrale-install-1.33.2.sh"
 }
