@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.32.2",
-  "datei": "ki-zentrale-1.32.2.tar.gz",
-  "groesse": 484453,
-  "sha256": "ae08fb67b56d11e014b5bf922a41c5e2b569bf8e8ea92d895ce882b2204bb55d",
+  "version": "1.33.0",
+  "datei": "ki-zentrale-1.33.0.tar.gz",
+  "groesse": 485113,
+  "sha256": "270bee1a2da50fef1a4b95500af76cfbcf726846caf2fb1ff9c598ceefd2face",
   "schluessel": "werkraum-2026-1",
-  "signatur": "N77VOvtTOhiMB+dLn0l6Zzjhqmcpk1ICADSyDM5kwjiFIZPYiRjkL/bHq6PLgu7ytsqAyINhcnwAmy+ztJNsCA==",
+  "signatur": "jfRDFV/G83H5R6wvvyfpG20mtuxvUm8k7DlCoUuV+4MqAD2joOs2juemWHKerlb8l4UFs3nREA/bxHUjjuirCA==",
   "datum": "2026-12-27",
   "notizen": [
-    "Qwen heißt in den Listen nur noch „Qwen-Image“, denn Standard kann auch ein anderes Bildmodell sein.",
-    "Beim Ändern eines Fotos zeigt der Auftrag jetzt die Schritte, mit denen wirklich gerechnet wurde."
+    "Bild malen: Du kannst jetzt die Schritte wählen, 8, 16, 32 oder 64. „Wie eingestellt“ nimmt wie bisher dein Profil und zeigt, wie viele das sind.",
+    "Doppelt so viele Schritte dauern ungefähr doppelt so lange."
   ],
-  "installer": "ki-zentrale-install-1.32.2.sh"
+  "installer": "ki-zentrale-install-1.33.0.sh"
 }
