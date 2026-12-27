@@ -1,14 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.32.1",
-  "datei": "ki-zentrale-1.32.1.tar.gz",
-  "groesse": 484426,
-  "sha256": "1f0921778321ba5dbdd90724f6f2877658b6844ccd32a03e307c4187b9814ff7",
+  "version": "1.32.2",
+  "datei": "ki-zentrale-1.32.2.tar.gz",
+  "groesse": 484453,
+  "sha256": "ae08fb67b56d11e014b5bf922a41c5e2b569bf8e8ea92d895ce882b2204bb55d",
   "schluessel": "werkraum-2026-1",
-  "signatur": "uuSfEyv6TbMo7UA/AhRWrIBR08hwRC+xPyHKdtsJQFIVNCJoG9q88cFbk3YXKdEJKLBi9EkUcJNkTu3P94t3DA==",
+  "signatur": "N77VOvtTOhiMB+dLn0l6Zzjhqmcpk1ICADSyDM5kwjiFIZPYiRjkL/bHq6PLgu7ytsqAyINhcnwAmy+ztJNsCA==",
   "datum": "2026-12-27",
   "notizen": [
-    "Hat ein Bildmodell ein eigenes Profil, ist „Aktives Profil verwenden“ unter „Bild malen“ jetzt von selbst angehakt."
+    "Qwen heißt in den Listen nur noch „Qwen-Image“, denn Standard kann auch ein anderes Bildmodell sein.",
+    "Beim Ändern eines Fotos zeigt der Auftrag jetzt die Schritte, mit denen wirklich gerechnet wurde."
   ],
-  "installer": "ki-zentrale-install-1.32.1.sh"
+  "installer": "ki-zentrale-install-1.32.2.sh"
 }
