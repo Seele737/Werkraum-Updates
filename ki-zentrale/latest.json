@@ -1,15 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.33.0",
-  "datei": "ki-zentrale-1.33.0.tar.gz",
-  "groesse": 485113,
-  "sha256": "270bee1a2da50fef1a4b95500af76cfbcf726846caf2fb1ff9c598ceefd2face",
+  "version": "1.33.1",
+  "datei": "ki-zentrale-1.33.1.tar.gz",
+  "groesse": 485515,
+  "sha256": "13b383ddb6907bc2e016600719b2c282c423882b4167d287d77489cbb3984291",
   "schluessel": "werkraum-2026-1",
-  "signatur": "jfRDFV/G83H5R6wvvyfpG20mtuxvUm8k7DlCoUuV+4MqAD2joOs2juemWHKerlb8l4UFs3nREA/bxHUjjuirCA==",
+  "signatur": "fKIBKA/JrOv5Vyjt5eEiWqJUIBhacRbh8Sydsqc9WCULqdup2Sj4xYVw5Zm0dvyuvWhEc6P2Mh4o+30X2xIzDQ==",
   "datum": "2026-12-27",
   "notizen": [
-    "Bild malen: Du kannst jetzt die Schritte wählen, 8, 16, 32 oder 64. „Wie eingestellt“ nimmt wie bisher dein Profil und zeigt, wie viele das sind.",
-    "Doppelt so viele Schritte dauern ungefähr doppelt so lange."
+    "Behoben: Antwortete Proxmox beim geplanten Herunterfahren kurz nicht, galten VMs und Container schon als aus. Jetzt wartet die Zentrale weiter und lässt den KI-PC im Zweifel an.",
+    "Behoben: Kannte KoboldCpp die eingestellte LoRA-Stärke nicht, ließ sich das Bildmodell nicht laden. Jetzt lädt es ohne diese Einstellung."
   ],
-  "installer": "ki-zentrale-install-1.33.0.sh"
+  "installer": "ki-zentrale-install-1.33.1.sh"
 }
