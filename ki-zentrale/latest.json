@@ -1,15 +1,19 @@
 {
   "produkt": "ki-zentrale",
-  "version": "1.33.2",
-  "datei": "ki-zentrale-1.33.2.tar.gz",
-  "groesse": 486104,
-  "sha256": "22a9cec07909d0d5bd2921c1cedbc33a1f7a7c9d09867885291f970d27c047a3",
+  "version": "2.0.0",
+  "datei": "ki-zentrale-2.0.0.tar.gz",
+  "groesse": 508540,
+  "sha256": "cebf0498c960e23e5031e0f92777e0f5638fd9cef521c9546f900231ae945472",
   "schluessel": "werkraum-2026-1",
-  "signatur": "WQ4m+jIBRTGgT5MoZ+zIRsQmXpAB5cdFlduVbFfuM2aBUMbJFAXT6EHaoq1NX7oA/zu1A7y+uOSpWne+8rFVCg==",
-  "datum": "2026-12-27",
+  "signatur": "eT3z7ZAnt4TZA+LEfZD5XP2V+LeMoKAnsXS2wOGt7j8VOk2fw6aEjFDzMa8de0c4XucOPWz2XZDb0yHV2FrTCw==",
+  "datum": "2026-12-29",
   "notizen": [
-    "Behoben: War eine Bild-KI fest geladen, wurden Videos und Lieder abgelehnt, auch aus Werkraum und VW. Jetzt macht die Bild-KI von selbst Platz.",
-    "Neu unter „KI & Modelle“: Ist eine Bild-KI fest geladen, steht das oben, mit dem Knopf „Zurück zur Standard-KI“. Auch ein anderes Sprachmodell lässt sich dann wieder laden."
+    "Neues, ruhiges Aussehen in Hell und Dunkel. Unter „Mehr“ oben rechts legst du die Farben fest oder überlässt sie dem Gerät.",
+    "Fünf Hauptbereiche statt 13 Punkte: Übersicht, KI, KI-PC, Meldungen, Einstellungen. Am Handy liegen sie unten. Alte Lesezeichen gelten weiter.",
+    "Oben steht ein Gesamtzustand, die Einzelheiten liegen hinter „Mehr“.",
+    "Listen springen beim Auffrischen nicht mehr: Häkchen, Eingaben und Aufgeklapptes bleiben. Fehlt die Verbindung, siehst du den letzten Stand mit Uhrzeit.",
+    "Du kannst ein Videomodell selbst auswählen und laden. Es bleibt geladen, bis du es freigibst oder 60 Minuten kein Video machst.",
+    "Behoben: Große Anfragen ohne gültigen Schlüssel und hängende Verbindungen konnten die Zentrale ausbremsen. Verknüpfungen in der VM führen nicht mehr aus den freigegebenen Ordnern hinaus."
   ],
-  "installer": "ki-zentrale-install-1.33.2.sh"
+  "installer": "ki-zentrale-install-2.0.0.sh"
 }
