@@ -1,19 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.0.0",
-  "datei": "ki-zentrale-2.0.0.tar.gz",
-  "groesse": 508540,
-  "sha256": "cebf0498c960e23e5031e0f92777e0f5638fd9cef521c9546f900231ae945472",
+  "version": "2.1.0",
+  "datei": "ki-zentrale-2.1.0.tar.gz",
+  "groesse": 610009,
+  "sha256": "93693073602a44f1aa74594161843072439fe1d0bc018324b375e7bbfd38f29a",
   "schluessel": "werkraum-2026-1",
-  "signatur": "eT3z7ZAnt4TZA+LEfZD5XP2V+LeMoKAnsXS2wOGt7j8VOk2fw6aEjFDzMa8de0c4XucOPWz2XZDb0yHV2FrTCw==",
+  "signatur": "cG7cyxH0vkAMBGOq+kObnZP0MoBFw0+MdaY7+Qaf1NXqs5PQyVOkhT+2TA9Jb7qKM95txBNYujjIW/S9u5BRDA==",
   "datum": "2026-12-29",
   "notizen": [
-    "Neues, ruhiges Aussehen in Hell und Dunkel. Unter „Mehr“ oben rechts legst du die Farben fest oder überlässt sie dem Gerät.",
-    "Fünf Hauptbereiche statt 13 Punkte: Übersicht, KI, KI-PC, Meldungen, Einstellungen. Am Handy liegen sie unten. Alte Lesezeichen gelten weiter.",
-    "Oben steht ein Gesamtzustand, die Einzelheiten liegen hinter „Mehr“.",
-    "Listen springen beim Auffrischen nicht mehr: Häkchen, Eingaben und Aufgeklapptes bleiben. Fehlt die Verbindung, siehst du den letzten Stand mit Uhrzeit.",
-    "Du kannst ein Videomodell selbst auswählen und laden. Es bleibt geladen, bis du es freigibst oder 60 Minuten kein Video machst.",
-    "Behoben: Große Anfragen ohne gültigen Schlüssel und hängende Verbindungen konnten die Zentrale ausbremsen. Verknüpfungen in der VM führen nicht mehr aus den freigegebenen Ordnern hinaus."
+    "Die alte Ansicht ist wieder da. Oben rechts wechselst du jederzeit zwischen „Alte Ansicht“ und „Neue Ansicht“. Am Handy steht „Alte Ansicht“ unter „Mehr“.",
+    "Beide zeigen dieselben Modelle, Einstellungen und Meldungen. Du bleibst angemeldet und im selben Bereich, und jedes Gerät merkt sich seine Wahl."
   ],
-  "installer": "ki-zentrale-install-2.0.0.sh"
+  "installer": "ki-zentrale-install-2.1.0.sh"
 }
