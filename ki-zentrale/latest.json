@@ -1,15 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.1.0",
-  "datei": "ki-zentrale-2.1.0.tar.gz",
-  "groesse": 610009,
-  "sha256": "93693073602a44f1aa74594161843072439fe1d0bc018324b375e7bbfd38f29a",
+  "version": "2.2.0",
+  "datei": "ki-zentrale-2.2.0.tar.gz",
+  "groesse": 610236,
+  "sha256": "99b82d6a9eed8fd0d42b4bbe2ddac26e7d55bb3deeddfd07bc293a680cda1f4e",
   "schluessel": "werkraum-2026-1",
-  "signatur": "cG7cyxH0vkAMBGOq+kObnZP0MoBFw0+MdaY7+Qaf1NXqs5PQyVOkhT+2TA9Jb7qKM95txBNYujjIW/S9u5BRDA==",
+  "signatur": "1rgYGyucDptJzrdNeYJ9BVEiY+p6lO6eD0nBkyyF1yyz9llFIfJx6vGTI/xnLVb7JZe0P12IoXC+0NgeoK0aDQ==",
   "datum": "2026-12-29",
   "notizen": [
-    "Die alte Ansicht ist wieder da. Oben rechts wechselst du jederzeit zwischen „Alte Ansicht“ und „Neue Ansicht“. Am Handy steht „Alte Ansicht“ unter „Mehr“.",
-    "Beide zeigen dieselben Modelle, Einstellungen und Meldungen. Du bleibst angemeldet und im selben Bereich, und jedes Gerät merkt sich seine Wahl."
+    "Für Videos aus Werkraum und anderen Programmen kannst du angeben, was nicht vorkommen soll. Das Feld darf leer bleiben. Bei einem selbst geladenen Videomodell gibt es das nicht."
   ],
-  "installer": "ki-zentrale-install-2.1.0.sh"
+  "installer": "ki-zentrale-install-2.2.0.sh"
 }
