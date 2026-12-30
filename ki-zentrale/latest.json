@@ -1,14 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.2.0",
-  "datei": "ki-zentrale-2.2.0.tar.gz",
-  "groesse": 610236,
-  "sha256": "99b82d6a9eed8fd0d42b4bbe2ddac26e7d55bb3deeddfd07bc293a680cda1f4e",
+  "version": "2.3.0",
+  "datei": "ki-zentrale-2.3.0.tar.gz",
+  "groesse": 612791,
+  "sha256": "ae33fa967eb733da4f4b87d68dcf9719c9333da5a52a89329f5376bf4a624c33",
   "schluessel": "werkraum-2026-1",
-  "signatur": "1rgYGyucDptJzrdNeYJ9BVEiY+p6lO6eD0nBkyyF1yyz9llFIfJx6vGTI/xnLVb7JZe0P12IoXC+0NgeoK0aDQ==",
-  "datum": "2026-12-29",
+  "signatur": "eGch7kl7F0KMV5DCvDZoR8isdgHu4mJ818ku7IifABHjeMtbHLXZ2R1Kc7E5b7ZdAjNtHPvtpJviqN43GUl6Cg==",
+  "datum": "2026-12-30",
   "notizen": [
-    "Für Videos aus Werkraum und anderen Programmen kannst du angeben, was nicht vorkommen soll. Das Feld darf leer bleiben. Bei einem selbst geladenen Videomodell gibt es das nicht."
+    "Zwei oder drei Bilder werden zu einem Video: Es beginnt mit dem ersten Bild und endet mit dem letzten. Das macht LTX allein, ohne eine andere KI zu laden. Auswählen kannst du die Bilder in Werkraum ab 4.2.0.",
+    "Behoben: War LTX von Hand geladen, las das Video deine Beschreibung oft einfach vor. Jetzt wird sie zuerst übersetzt und dann gefilmt. Gesprochen wird nur, was du als Gesprochenes angibst oder was im Wunsch steht."
   ],
-  "installer": "ki-zentrale-install-2.2.0.sh"
+  "installer": "ki-zentrale-install-2.3.0.sh"
 }
