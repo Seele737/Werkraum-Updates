@@ -1,15 +1,17 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.6.1",
-  "datei": "ki-zentrale-2.6.1.tar.gz",
-  "groesse": 673170,
-  "sha256": "969af178d2efdd1a9f550e02989b111d237703e95ecd26bf4eadb122a97d135f",
+  "version": "2.6.2",
+  "datei": "ki-zentrale-2.6.2.tar.gz",
+  "groesse": 675503,
+  "sha256": "06cc62103b933dcdcc90fe24802d6b0d7e7428a1bdc445046e3b0c9c0ac05ffe",
   "schluessel": "werkraum-2026-1",
-  "signatur": "K/JkybsNd1OsGLIlbnFHr9vQX53akGpptCOsiGPdTO6AEUhAb7wikd9B41WiLQ9P6z8N/WwXbTjU1UjGuVOMDg==",
+  "signatur": "HWbEVaN8iAy+GB8RzbGTuIFy61Fbqk/3yMcxyqKjjMLUXlsfgBd7WXJWVHJ6iULDz8D6v3QfWjReGsLwdDzPCw==",
   "datum": "2026-12-31",
   "notizen": [
-    "„Mal einen Fuchs und mach das Bild dann schärfer“ macht keinen überflüssigen Schritt mehr dazwischen. Das gilt auch für „mach das Video dann flüssiger“ und „stell den Fuchs dann frei“.",
-    "Beim Übersetzen und in Zitaten geht das Wort „dann“ nicht mehr verloren."
+    "„Mach ein Video … und mach es dann flüssiger“ endet nicht mehr mit einer Fehlermeldung, wenn das Video schon flüssig ist. Der Schritt entfällt dann mit einem kurzen Hinweis.",
+    "„Gib dem Fuchs einen Schal und mach dann ein Video daraus“ ändert jetzt dein Foto, statt ein neues Bild zu malen.",
+    "Ein Bild zu einem Programm zeigt wieder das, was du beschreibst. Der Programmcode verdrängt deine Beschreibung nicht mehr.",
+    "Die Restzeit beim Schärfen unterscheidet jetzt zwischen Bildern und Videos."
   ],
-  "installer": "ki-zentrale-install-2.6.1.sh"
+  "installer": "ki-zentrale-install-2.6.2.sh"
 }
