@@ -1,17 +1,19 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.4.0",
-  "datei": "ki-zentrale-2.4.0.tar.gz",
-  "groesse": 619075,
-  "sha256": "2c56e00fe6c4a14ac3795df2c1b62267ab417435b899ce171d3d999024079e01",
+  "version": "2.5.0",
+  "datei": "ki-zentrale-2.5.0.tar.gz",
+  "groesse": 646825,
+  "sha256": "779977dec813292edf3e9a2aea27f2b05bad81e53256d318452b028f870b8f60",
   "schluessel": "werkraum-2026-1",
-  "signatur": "abF4kotcXML9pLpCiHjesAcRJS1o68uBgxz6Ky5hzNJCXKn7v9T2CoVTbvnvxwjg5pGU+7CEMKtvmf0ydqfDBg==",
-  "datum": "2026-12-30",
+  "signatur": "1AGTFfQNicD8L2SZAmEN3xGVKLzz7hSvUzxRomBscmubVtH0J5FRTcp2La+g6Eg81tqm9w28YNE0huxFk95SAg==",
+  "datum": "2026-12-31",
   "notizen": [
-    "Ein kleines rotes Ausrufezeichen zeigt dir jede KI ohne Filter, in allen Listen und Menüs. Erkannt wird das am Namen und an der Herkunft. Stimmt es nicht, änderst du es unter „Name und Tags“.",
-    "In den Auswahlen steht jetzt dabei, wofür eine KI da ist, zum Beispiel „Programmieren“ oder „nur malen“.",
-    "Behoben: Beim Ändern und Zusammenfügen von Fotos gingen Einzelheiten aus deinem Wunsch verloren, zum Beispiel der verschneite Wald im Hintergrund. Jetzt kommt alles bei der Bild-KI an.",
-    "Videos lesen deine Beschreibung noch zuverlässiger nicht vor. Gesprochen wird nur, was du als Gesprochenes angibst oder was im Wunsch jemand sagt."
+    "Mehrere KIs in einem Auftrag: „Mach die Jacke rot und dann ein Video daraus“ läuft jetzt von allein durch. Die Beschreibungen entstehen alle am Anfang, und die Haupt-KI kommt erst am Ende zurück. Das spart mehrmaliges Laden.",
+    "Du kannst einen Auftrag nur von KIs ohne Filter machen lassen. Fehlt dafür eine, wirst du vor dem Start gefragt.",
+    "Unter „KI“ und dort „Mehrere KIs“ siehst und bestimmst du, welche KI welche Aufgabe übernimmt. Dort lässt sich der Ablaufplaner auch ausschalten.",
+    "Fertige Schritte bleiben erhalten, auch nach einem Fehler oder Neustart. Private Aufträge liegen nur im Arbeitsspeicher.",
+    "Behoben: Der KI-PC geht nicht mehr mitten in einem Auftrag schlafen. Ein Modellwechsel bricht keine laufende Antwort mehr ab. Laufende Bilder lassen sich abbrechen.",
+    "Behoben: Bei manchen Sprach-KIs scheiterten Lieder schon am Text. Und „ein Lied dazu“ handelt jetzt wirklich von deinem Bild."
   ],
-  "installer": "ki-zentrale-install-2.4.0.sh"
+  "installer": "ki-zentrale-install-2.5.0.sh"
 }
