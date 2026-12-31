@@ -1,8 +1,100 @@
 {
   "format": 1,
   "keyId": "werkraum-2026-1",
-  "generatedAt": "2026-12-05T14:45:46.844Z",
+  "generatedAt": "2026-12-31T13:20:05.382Z",
   "packages": [
+    {
+      "id": "document-deadlines",
+      "version": "1.0.0",
+      "file": "packages/document-deadlines-1.0.0.wrx",
+      "size": 13551,
+      "sha256": "1373b7a45e7fe5ee66015502d3b1e234fce6111ca1e7a6243ab4448163782657",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "document-deadlines",
+        "kind": "extension",
+        "name": "Dokumente & Fristen",
+        "version": "1.0.0",
+        "publisher": "Werkraum",
+        "summary": "Ausweis, TÜV, Versicherung, Garantie: Termine eintragen, Dateien dazulegen, rechtzeitig erinnert werden.",
+        "description": "Trag ein, was wann abläuft, und häng die passenden Dateien aus dem Projekt an. Werkraum meldet sich zur gewählten Zeit vorher und am Tag selbst, solange es geöffnet ist. Es kündigt, verlängert und verschickt nichts.",
+        "category": "organisieren",
+        "tone": "notes",
+        "glyph": "clock",
+        "featured": false,
+        "stage": "stable",
+        "highlights": [
+          "Alle Fristen nach Datum, das Dringende zuerst",
+          "Erinnerung von 6 Monate vorher bis am Tag selbst",
+          "Dateien aus dem Projekt direkt an der Frist",
+          "Verlängert? Einfach das neue Datum eintragen"
+        ],
+        "permissions": [
+          {
+            "icon": "files",
+            "text": "Speichert die Fristen im Projekt und kennt die Namen der Dateien dort"
+          },
+          {
+            "icon": "bell",
+            "text": "Meldet anstehende Fristen mit einer Benachrichtigung, nur tagsüber"
+          }
+        ],
+        "requirements": [
+          "Werkraum 3 oder neuer",
+          "Erinnerungen nur, solange Werkraum geöffnet ist"
+        ],
+        "platforms": [
+          "win32",
+          "darwin",
+          "linux"
+        ],
+        "license": "Teil von Werkraum",
+        "sourceUrl": "",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "date": "2026-12-31",
+            "notes": [
+              "Erste Version: Fristen mit Dateien, Notiz und Erinnerung"
+            ]
+          }
+        ],
+        "icon": "icon.svg",
+        "banner": "banner.svg",
+        "api": 1,
+        "engine": "engine.mjs",
+        "ui": "ui.mjs",
+        "styles": "ui.css",
+        "tabs": [
+          {
+            "id": "document-deadlines",
+            "label": "Fristen",
+            "glyph": "clock"
+          }
+        ],
+        "minAppVersion": "3.0.0",
+        "routes": [
+          "deadlines"
+        ],
+        "runtimeDownloadEstimate": {
+          "win32": 0,
+          "darwin": 0,
+          "linux": 0
+        }
+      },
+      "assets": {
+        "icon": {
+          "file": "assets/document-deadlines/icon.svg",
+          "size": 1622,
+          "sha256": "3e98068d2c436f5c28297da23c67bdd746a161282e4cf861171fc33a59c9b902"
+        },
+        "banner": {
+          "file": "assets/document-deadlines/banner.svg",
+          "size": 3385,
+          "sha256": "7dffef5f87ba548dc29362a9dca48bdd3e0f821202ea6f6e6303a8b1c7c3176b"
+        }
+      }
+    },
     {
       "id": "feeds",
       "version": "1.2.0",
@@ -2090,5 +2182,5 @@
       }
     }
   ],
-  "signature": "uky45Ki2nzI+xmuzyWwVilwN5HAapxFIcK+vziUUrtFVH3p3jEb+QyBTuYYsd1dR1F7xeDgFWI0rlkHFdP1qDw=="
+  "signature": "6iYqGYcJTcYG1Z97W4gTB2W+7jlRtdsYC8/gtL/EHoPmg5CHgS7aY/bwq8oZh9YAy67SJF2+QNxkbQnU//RkAQ=="
 }
