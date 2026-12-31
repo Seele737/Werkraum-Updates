@@ -1,19 +1,17 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.5.0",
-  "datei": "ki-zentrale-2.5.0.tar.gz",
-  "groesse": 646825,
-  "sha256": "779977dec813292edf3e9a2aea27f2b05bad81e53256d318452b028f870b8f60",
+  "version": "2.6.0",
+  "datei": "ki-zentrale-2.6.0.tar.gz",
+  "groesse": 673087,
+  "sha256": "9dee1aa60f2b7b5c47d4e06e38f5ee37bc2106a7042c960af2e7a6c0578af696",
   "schluessel": "werkraum-2026-1",
-  "signatur": "1AGTFfQNicD8L2SZAmEN3xGVKLzz7hSvUzxRomBscmubVtH0J5FRTcp2La+g6Eg81tqm9w28YNE0huxFk95SAg==",
+  "signatur": "yzxuNgqB/hoLvua44qtN0kk7QXm8ALMCn0b1Uw57ebcnbl2qhnhbtBm8KSsnLw6Yg5plHXPjNCLoL4XIk6qNAA==",
   "datum": "2026-12-31",
   "notizen": [
-    "Mehrere KIs in einem Auftrag: „Mach die Jacke rot und dann ein Video daraus“ läuft jetzt von allein durch. Die Beschreibungen entstehen alle am Anfang, und die Haupt-KI kommt erst am Ende zurück. Das spart mehrmaliges Laden.",
-    "Du kannst einen Auftrag nur von KIs ohne Filter machen lassen. Fehlt dafür eine, wirst du vor dem Start gefragt.",
-    "Unter „KI“ und dort „Mehrere KIs“ siehst und bestimmst du, welche KI welche Aufgabe übernimmt. Dort lässt sich der Ablaufplaner auch ausschalten.",
-    "Fertige Schritte bleiben erhalten, auch nach einem Fehler oder Neustart. Private Aufträge liegen nur im Arbeitsspeicher.",
-    "Behoben: Der KI-PC geht nicht mehr mitten in einem Auftrag schlafen. Ein Modellwechsel bricht keine laufende Antwort mehr ab. Laufende Bilder lassen sich abbrechen.",
-    "Behoben: Bei manchen Sprach-KIs scheiterten Lieder schon am Text. Und „ein Lied dazu“ handelt jetzt wirklich von deinem Bild."
+    "Text aus Fotos lesen: Schick ein Foto von einem Brief oder einer Rechnung und schreib „Lies den Brief“ oder „Bis wann muss ich zahlen?“. Eine eigene Lese-KI schreibt den Text ab, die Haupt-KI bleibt dabei geladen.",
+    "Übersetzen in 15 weitere Sprachen wie Polnisch, Türkisch, Ukrainisch und Arabisch, mit einer KI nur fürs Übersetzen.",
+    "Neu unter „KI“: Verbessern. Hintergrund entfernen, Bilder und Videos schärfer und größer machen, Videos flüssiger machen. Das geht auch in einem Auftrag: „Mal einen Fuchs und stell ihn frei“.",
+    "Eine neue Programmier-KI wird unterstützt (Muse Glimmer). In Aufträgen mit mehreren KIs übernimmt sie das Programmieren, danach kommt deine Haupt-KI zurück."
   ],
-  "installer": "ki-zentrale-install-2.5.0.sh"
+  "installer": "ki-zentrale-install-2.6.0.sh"
 }
