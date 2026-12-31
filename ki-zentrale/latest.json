@@ -1,17 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.6.0",
-  "datei": "ki-zentrale-2.6.0.tar.gz",
-  "groesse": 673087,
-  "sha256": "9dee1aa60f2b7b5c47d4e06e38f5ee37bc2106a7042c960af2e7a6c0578af696",
+  "version": "2.6.1",
+  "datei": "ki-zentrale-2.6.1.tar.gz",
+  "groesse": 673170,
+  "sha256": "969af178d2efdd1a9f550e02989b111d237703e95ecd26bf4eadb122a97d135f",
   "schluessel": "werkraum-2026-1",
-  "signatur": "yzxuNgqB/hoLvua44qtN0kk7QXm8ALMCn0b1Uw57ebcnbl2qhnhbtBm8KSsnLw6Yg5plHXPjNCLoL4XIk6qNAA==",
+  "signatur": "K/JkybsNd1OsGLIlbnFHr9vQX53akGpptCOsiGPdTO6AEUhAb7wikd9B41WiLQ9P6z8N/WwXbTjU1UjGuVOMDg==",
   "datum": "2026-12-31",
   "notizen": [
-    "Text aus Fotos lesen: Schick ein Foto von einem Brief oder einer Rechnung und schreib „Lies den Brief“ oder „Bis wann muss ich zahlen?“. Eine eigene Lese-KI schreibt den Text ab, die Haupt-KI bleibt dabei geladen.",
-    "Übersetzen in 15 weitere Sprachen wie Polnisch, Türkisch, Ukrainisch und Arabisch, mit einer KI nur fürs Übersetzen.",
-    "Neu unter „KI“: Verbessern. Hintergrund entfernen, Bilder und Videos schärfer und größer machen, Videos flüssiger machen. Das geht auch in einem Auftrag: „Mal einen Fuchs und stell ihn frei“.",
-    "Eine neue Programmier-KI wird unterstützt (Muse Glimmer). In Aufträgen mit mehreren KIs übernimmt sie das Programmieren, danach kommt deine Haupt-KI zurück."
+    "„Mal einen Fuchs und mach das Bild dann schärfer“ macht keinen überflüssigen Schritt mehr dazwischen. Das gilt auch für „mach das Video dann flüssiger“ und „stell den Fuchs dann frei“.",
+    "Beim Übersetzen und in Zitaten geht das Wort „dann“ nicht mehr verloren."
   ],
-  "installer": "ki-zentrale-install-2.6.0.sh"
+  "installer": "ki-zentrale-install-2.6.1.sh"
 }
