@@ -1,19 +1,14 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.6.3",
-  "datei": "ki-zentrale-2.6.3.tar.gz",
-  "groesse": 678925,
-  "sha256": "71d5d08e2dcf11ff1530fbf4e4c1696567a44ccfef3ff8acd271ca29d211bb27",
+  "version": "2.6.4",
+  "datei": "ki-zentrale-2.6.4.tar.gz",
+  "groesse": 678944,
+  "sha256": "92332301ff057de282e4c3dfe739f8d81b72698aaeb6eeac38c09f09ad4e0539",
   "schluessel": "werkraum-2026-1",
-  "signatur": "AbDuEGArYeOcbOP8QHWXoLLZv1Jt3eGjX7CVZciEHmCzJ12D0Fe0NUqZQURdGwd0lZdKM9hAQ0Fk9bpC1+OTAw==",
+  "signatur": "AA8uSx+CxDaSv3QLyjw28CCgtrmU53shD8KNiIsd2IXNx2fiunv1VaOEYGF4PYZ9dm9TZnE0YEkpAhPdyZGQCw==",
   "datum": "2027-01-01",
   "notizen": [
-    "Übersetzer, Bildwünsche und Videowünsche: Manche Sprach-KI (Muse Glimmer) schrieb ihre Gedanken mit in die Antwort. Das passiert nicht mehr. Klappt es mit ihr gar nicht, übernimmt die Übersetzer-KI, oder du bekommst eine klare Meldung.",
-    "Kommt ein Bild ganz weiß oder ganz schwarz heraus, wird es einmal neu gemalt. Hilft das nicht, steht es ehrlich da, statt „fertig“ zu melden.",
-    "Bild-KIs, die nur Englisch verstehen, bekommen deinen deutschen Wunsch jetzt immer übersetzt.",
-    "Nach einem angehaltenen Auftrag kommt die Haupt-KI sicher zurück, auch wenn gerade noch ein anderes Modell geladen hat.",
-    "Beim Schärfen bleibt ein freigestellter Hintergrund durchsichtig.",
-    "Werkraum und VW nehmen sich gegenseitig keine geladene KI mehr weg, wenn eines der beiden nur hinter sich aufräumt."
+    "In den Tabellen unter „Dienste“ und „Mehrere KIs“ stehen die Überschriften wieder genau über ihren Spalten."
   ],
-  "installer": "ki-zentrale-install-2.6.3.sh"
+  "installer": "ki-zentrale-install-2.6.4.sh"
 }
