@@ -1,17 +1,19 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.6.2",
-  "datei": "ki-zentrale-2.6.2.tar.gz",
-  "groesse": 675503,
-  "sha256": "06cc62103b933dcdcc90fe24802d6b0d7e7428a1bdc445046e3b0c9c0ac05ffe",
+  "version": "2.6.3",
+  "datei": "ki-zentrale-2.6.3.tar.gz",
+  "groesse": 678925,
+  "sha256": "71d5d08e2dcf11ff1530fbf4e4c1696567a44ccfef3ff8acd271ca29d211bb27",
   "schluessel": "werkraum-2026-1",
-  "signatur": "HWbEVaN8iAy+GB8RzbGTuIFy61Fbqk/3yMcxyqKjjMLUXlsfgBd7WXJWVHJ6iULDz8D6v3QfWjReGsLwdDzPCw==",
-  "datum": "2026-12-31",
+  "signatur": "AbDuEGArYeOcbOP8QHWXoLLZv1Jt3eGjX7CVZciEHmCzJ12D0Fe0NUqZQURdGwd0lZdKM9hAQ0Fk9bpC1+OTAw==",
+  "datum": "2027-01-01",
   "notizen": [
-    "„Mach ein Video … und mach es dann flüssiger“ endet nicht mehr mit einer Fehlermeldung, wenn das Video schon flüssig ist. Der Schritt entfällt dann mit einem kurzen Hinweis.",
-    "„Gib dem Fuchs einen Schal und mach dann ein Video daraus“ ändert jetzt dein Foto, statt ein neues Bild zu malen.",
-    "Ein Bild zu einem Programm zeigt wieder das, was du beschreibst. Der Programmcode verdrängt deine Beschreibung nicht mehr.",
-    "Die Restzeit beim Schärfen unterscheidet jetzt zwischen Bildern und Videos."
+    "Übersetzer, Bildwünsche und Videowünsche: Manche Sprach-KI (Muse Glimmer) schrieb ihre Gedanken mit in die Antwort. Das passiert nicht mehr. Klappt es mit ihr gar nicht, übernimmt die Übersetzer-KI, oder du bekommst eine klare Meldung.",
+    "Kommt ein Bild ganz weiß oder ganz schwarz heraus, wird es einmal neu gemalt. Hilft das nicht, steht es ehrlich da, statt „fertig“ zu melden.",
+    "Bild-KIs, die nur Englisch verstehen, bekommen deinen deutschen Wunsch jetzt immer übersetzt.",
+    "Nach einem angehaltenen Auftrag kommt die Haupt-KI sicher zurück, auch wenn gerade noch ein anderes Modell geladen hat.",
+    "Beim Schärfen bleibt ein freigestellter Hintergrund durchsichtig.",
+    "Werkraum und VW nehmen sich gegenseitig keine geladene KI mehr weg, wenn eines der beiden nur hinter sich aufräumt."
   ],
-  "installer": "ki-zentrale-install-2.6.2.sh"
+  "installer": "ki-zentrale-install-2.6.3.sh"
 }
