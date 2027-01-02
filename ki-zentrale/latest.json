@@ -1,14 +1,16 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.6.4",
-  "datei": "ki-zentrale-2.6.4.tar.gz",
-  "groesse": 678944,
-  "sha256": "92332301ff057de282e4c3dfe739f8d81b72698aaeb6eeac38c09f09ad4e0539",
+  "version": "2.6.5",
+  "datei": "ki-zentrale-2.6.5.tar.gz",
+  "groesse": 680465,
+  "sha256": "74ee75a23c224342d03aaeb4aeb1f8031dc9549b5d116fad727f5e0910a98e0b",
   "schluessel": "werkraum-2026-1",
-  "signatur": "AA8uSx+CxDaSv3QLyjw28CCgtrmU53shD8KNiIsd2IXNx2fiunv1VaOEYGF4PYZ9dm9TZnE0YEkpAhPdyZGQCw==",
-  "datum": "2027-01-01",
+  "signatur": "mvUQkLUHcKTMolq/bmecbzo/Kzwji2/0J/sp4Ns6JtWZRJOr48MPHqRuTEKUTQi335RcHKIZXuFbulXErzbbBA==",
+  "datum": "2027-01-02",
   "notizen": [
-    "In den Tabellen unter „Dienste“ und „Mehrere KIs“ stehen die Überschriften wieder genau über ihren Spalten."
+    "Videos aus einem Bild: Es kommt niemand mehr dazu, den du nicht genannt hast. Vorher lief manchmal eine erfundene Person durchs Bild.",
+    "„Mach das Video mit Regen“ bringt jetzt wirklich Regen in die Videobeschreibung.",
+    "In einem Auftrag mit mehreren Schritten gilt deine Länge auch für das Lied („ein Lied dazu, 30 Sekunden“)."
   ],
-  "installer": "ki-zentrale-install-2.6.4.sh"
+  "installer": "ki-zentrale-install-2.6.5.sh"
 }
