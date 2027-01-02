@@ -1,16 +1,15 @@
 {
   "produkt": "ki-zentrale",
-  "version": "2.6.5",
-  "datei": "ki-zentrale-2.6.5.tar.gz",
-  "groesse": 680465,
-  "sha256": "74ee75a23c224342d03aaeb4aeb1f8031dc9549b5d116fad727f5e0910a98e0b",
+  "version": "2.7.0",
+  "datei": "ki-zentrale-2.7.0.tar.gz",
+  "groesse": 686049,
+  "sha256": "c8d4382b7b530f043ef3eeb8b435c1ce96f146dc8feab18082eddfdd4a7114cb",
   "schluessel": "werkraum-2026-1",
-  "signatur": "mvUQkLUHcKTMolq/bmecbzo/Kzwji2/0J/sp4Ns6JtWZRJOr48MPHqRuTEKUTQi335RcHKIZXuFbulXErzbbBA==",
+  "signatur": "nvoaS3Oraa/890UgdLWnfvKd9tigAu6qHIJ+TDkQNZrF1k7orOVeXiedJZRd4YaaixnVLPq0LqIrQyu5OzQ/Bg==",
   "datum": "2027-01-02",
   "notizen": [
-    "Videos aus einem Bild: Es kommt niemand mehr dazu, den du nicht genannt hast. Vorher lief manchmal eine erfundene Person durchs Bild.",
-    "„Mach das Video mit Regen“ bringt jetzt wirklich Regen in die Videobeschreibung.",
-    "In einem Auftrag mit mehreren Schritten gilt deine Länge auch für das Lied („ein Lied dazu, 30 Sekunden“)."
+    "„Mach das Video mit Regen“ zeigt jetzt wirklich Regen. Bei anderem Wetter, anderer Tageszeit oder Jahreszeit ändert zuerst die Bild-KI das Startbild, danach entsteht das Video. Das dauert ungefähr doppelt so lange.",
+    "Passt das Startbild schon, bleibt es unverändert. Klappt das Ändern nicht, entsteht das Video wie bisher aus dem alten Bild."
   ],
-  "installer": "ki-zentrale-install-2.6.5.sh"
+  "installer": "ki-zentrale-install-2.7.0.sh"
 }
